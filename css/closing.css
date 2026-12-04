@@ -1,0 +1,98 @@
+/* ========================================================================
+   CLOSING HOMEPAGE SECTION — call to action
+   One broad terracotta panel: centred statement and a single button.
+   Palette: terracotta #B84D4C · maroon #401020 · peach #F8E5DA
+   ======================================================================== */
+section#contact.du-closing {
+  background: var(--du-white);
+  padding: clamp(48px, 8vh, 96px) var(--gutter-x, 20px) clamp(24px, 4vh, 48px);
+  border: 0;
+}
+
+section#contact .du-closing-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(28px, 4.5vh, 44px);
+  box-sizing: border-box;
+  max-width: var(--container-w, 1200px);
+  margin: 0 auto;
+  padding: clamp(56px, 11vh, 112px) clamp(24px, 5vw, 72px);
+  border-radius: 28px;
+  background: linear-gradient(150deg, #CC5A42 0%, #B84D4C 55%, #A33F46 100%);
+  color: #fff;
+  text-align: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* background drawing: a courtyard house plan, softened behind the text so it stays easy to read */
+section#contact .du-closing-inner::before {
+  content: '';
+  position: absolute;
+  inset: 16px;
+  z-index: -1;
+  background: url('../assets/img/arch/plan.svg') center / contain no-repeat;
+  opacity: 0.3;
+  -webkit-mask-image: radial-gradient(ellipse 55% 60% at 50% 50%, rgba(0, 0, 0, 0.3) 0%, #000 100%);
+  mask-image: radial-gradient(ellipse 55% 60% at 50% 50%, rgba(0, 0, 0, 0.3) 0%, #000 100%);
+  pointer-events: none;
+}
+
+@media (max-width: 767.98px) {
+  section#contact .du-closing-inner::before { background-size: cover; }
+}
+
+section#contact .du-closing-heading {
+  max-width: 20ch;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(30px, 4.2vw, 58px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: #fff;
+}
+section#contact .du-closing-heading em { font-style: italic; font-weight: 700; color: #F8E5DA; }
+
+/* white pill with an arrow chip, the inverse of the red buttons elsewhere */
+section#contact .du-closing-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 58px;
+  padding: 6px 6px 6px 30px;
+  border-radius: 999px;
+  background: #fff;
+  color: #401020;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: none;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+section#contact .du-closing-cta span:last-child {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #401020;
+  color: #fff;
+  font-size: 19px;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, color 0.3s ease;
+}
+section#contact .du-closing-cta:hover { background: #401020; color: #fff; }
+section#contact .du-closing-cta:hover span:last-child { transform: rotate(-45deg); background: #fff; color: #401020; }
+section#contact .du-closing-cta:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
+@media (max-width: 575.98px) {
+  section#contact .du-closing-inner { border-radius: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  section#contact .du-closing-cta, section#contact .du-closing-cta span:last-child { transition: none; }
+}

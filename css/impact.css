@@ -1,0 +1,200 @@
+/* ========================================================================
+   SECTION 05 — BETTER DESIGN. LOWER ENVIRONMENTAL IMPACT.
+   Left: introduction. Right: a four-segment donut with four priority cards around it, joined by thin
+   colour-coded connectors. Each card takes the colour of its segment. On phones the donut sits above a
+   stacked list of the same cards.
+   Palette: bg #FBF3F3 · text #2E3335 · terracotta #B84D4C · maroon #401020
+            blue #8FAACB / #E4ECF5 · peach #E9B39D / #F8E5DA
+   ======================================================================== */
+.du-impact {
+  --im-bg: #FBF3F3;
+  --im-text: #2E3335;
+  --im-terra: #B84D4C;
+  --im-maroon: #401020;
+  --im-peach: #E9B39D;
+  --im-blue: #8FAACB;
+  --im-blue-ink: #3E6F96;
+
+  position: relative;
+  width: 100%;
+  background: var(--im-bg);
+  padding-block: clamp(72px, 10vh, 128px);
+  color: var(--im-text);
+}
+/* the section is fitted to one window, so keep its content clear of the floating navbar */
+section#duImpact.fit-screen { padding-top: calc(var(--nav-h, 80px) + 8px); padding-bottom: 24px; }
+
+.du-impact-inner {
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 30fr) minmax(0, 70fr);
+  gap: clamp(24px, 3vw, 48px);
+  align-items: center;
+}
+
+/* ---------- introduction ---------- */
+.du-impact-overline {
+  margin: 0 0 20px;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--im-text);
+}
+section#duImpact .du-impact-heading {
+  margin: 0 0 clamp(20px, 3vh, 30px);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(30px, 2.9vw, 42px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--im-maroon);
+}
+.du-impact-h-line { display: block; }
+section#duImpact .du-impact-heading em { font-style: italic; font-weight: 700; color: var(--im-terra); }
+.du-impact-sub {
+  margin: 0;
+  max-width: 32ch;
+  padding-left: clamp(18px, 2vw, 28px);
+  border-left: 2px solid var(--im-terra);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(14px, 1.15vw, 17px);
+  line-height: 1.7;
+}
+
+/* ---------- stage (desktop / tablet): one 1000 x 690 box so cards, donut and connectors stay aligned ---------- */
+.du-impact-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1000 / 690;
+  container-type: inline-size;
+}
+
+.du-donut {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 36%;
+  height: auto;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  overflow: visible;
+}
+.du-donut-ring { fill: none; stroke: var(--im-terra); stroke-opacity: 0.35; stroke-width: 1.2; stroke-dasharray: 1.5 6; stroke-linecap: round; }
+.du-donut-core { fill: #fff; }
+.du-donut-seg--peach { fill: var(--im-peach); }
+.du-donut-seg--blue { fill: var(--im-blue); }
+.du-donut-seg--terra { fill: var(--im-terra); }
+.du-donut-seg--maroon { fill: var(--im-maroon); }
+
+.du-connectors { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.du-conn { fill: none; stroke-width: 1.6; stroke-dasharray: 1; vector-effect: non-scaling-stroke; }
+.du-conn--peach { stroke: var(--im-peach); }
+.du-conn--blue { stroke: var(--im-blue-ink); }
+.du-conn--terra { stroke: var(--im-terra); }
+.du-conn--maroon { stroke: var(--im-maroon); }
+
+/* ---------- priority cards (their inner edge meets the end of each connector: 29.8% / 70.2%) ---------- */
+.du-impact-list { list-style: none; margin: 0; padding: 0; }
+
+.du-impact-item {
+  --card-bg: #F8E5DA;
+  --ink: var(--im-text);
+  --tone: var(--im-terra);
+  position: absolute;
+  box-sizing: border-box;
+  width: 29.8%;
+  padding: 2.2cqw 2cqw 2.4cqw;
+  border-radius: clamp(14px, 2.6cqw, 24px);
+  background: var(--card-bg);
+  color: var(--ink);
+  box-shadow: 0 20px 34px -28px rgba(64, 16, 32, 0.45);
+}
+.du-impact-item--1 { left: 0;     top: 4%; }
+.du-impact-item--2 { left: 70.2%; top: 4%;  --card-bg: #E4ECF5; --tone: var(--im-blue-ink); }
+.du-impact-item--3 { left: 0;     top: 56%; --card-bg: linear-gradient(160deg, #CC5A42 0%, #B84D4C 100%); --ink: #fff; }
+.du-impact-item--4 { left: 70.2%; top: 56%; --card-bg: #401020; --ink: #fff; --tone: var(--im-maroon); }
+
+/* icon in a white arched window */
+.du-impact-icon {
+  display: block;
+  box-sizing: border-box;
+  width: max(6.6cqw, 46px);
+  height: max(7.8cqw, 54px);
+  margin-bottom: 1.4cqw;
+  padding: max(1.1cqw, 8px);
+  padding-top: max(1.7cqw, 12px);
+  border-radius: 999px 999px 8px 8px;
+  background: #fff;
+  color: var(--tone);
+}
+
+.du-impact-item-title {
+  margin: 0 0 0.8cqw;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: max(2cqw, 13.5px);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  color: var(--ink);
+}
+.du-impact-item-desc {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: max(1.5cqw, 12px);
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* ---------- tablet: introduction above the composition ---------- */
+@media (max-width: 991.98px) {
+  .du-impact-inner { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .du-impact-sub { max-width: 48ch; }
+  section#duImpact .du-impact-heading { font-size: clamp(34px, 5vw, 44px); }
+  .du-impact-h-line { display: inline; }
+}
+
+/* ---------- phones: donut on top, cards stacked below ---------- */
+@media (max-width: 767.98px) {
+  .du-impact { padding-block: 64px 72px; }
+  section#duImpact .du-impact-heading { font-size: clamp(32px, 9vw, 42px); }
+  .du-impact-h-line { display: block; }
+  .du-impact-sub { max-width: none; font-size: 15px; }
+
+  .du-impact-stage {
+    container-type: normal;
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .du-connectors, .du-donut-ring { display: none; }
+
+  .du-donut {
+    position: static;
+    transform: none;
+    align-self: center;
+    width: min(220px, 60vw);
+  }
+
+  .du-impact-list { display: flex; flex-direction: column; gap: 14px; }
+  .du-impact-item {
+    position: static;
+    width: auto;
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    column-gap: 14px;
+    align-items: center;
+    padding: 14px 16px 14px 14px;
+    border-radius: 20px;
+  }
+  .du-impact-icon { width: 56px; height: 68px; margin: 0; padding: 14px 9px 9px; }
+  .du-impact-item-title { margin: 0 0 4px; font-size: 15px; }
+  .du-impact-item-desc { font-size: 13px; line-height: 1.45; }
+}

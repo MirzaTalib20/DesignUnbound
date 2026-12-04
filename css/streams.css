@@ -1,0 +1,173 @@
+/* ========================================================================
+   SECTION 07 — CREATING VALUE THROUGH SUSTAINABLE DESIGN
+   Editorial index on deep maroon: heading and a ruled list of four services (left), one tall
+   photograph (right). No cards at rest; a row turns white under the pointer or keyboard focus.
+   Tablet: heading, photograph, list. Phones: heading and list (the photograph is dropped).
+   Palette: maroon #401020 · terracotta #B84D4C · coral #F68A68 · peach #F8E5DA · blue #E4ECF5 · blush #FBF3F3
+   ======================================================================== */
+.du-streams {
+  --st-maroon: #401020;
+  --st-terra: #B84D4C;
+  --st-coral: #F68A68;
+  --st-line: rgba(255, 255, 255, 0.18);
+
+  position: relative;
+  width: 100%;
+  background: var(--st-maroon);
+  padding-block: clamp(64px, 9vh, 120px);
+  color: #fff;
+}
+/* the section is fitted to one window, so keep its content clear of the floating navbar */
+section#duStreams.fit-screen { padding-top: calc(var(--nav-h, 80px) + 8px); padding-bottom: 24px; }
+
+.du-streams-inner {
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-areas:
+    "copy  photo"
+    "list  photo";
+  grid-template-rows: auto auto;
+  column-gap: clamp(32px, 5vw, 72px);
+  row-gap: clamp(24px, 4vh, 40px);
+}
+
+/* ---------- heading ---------- */
+.du-streams-copy { grid-area: copy; }
+section#duStreams .du-streams-heading {
+  margin: 0 0 clamp(16px, 2.4vh, 24px);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(30px, 3.1vw, 44px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+section#duStreams .du-streams-heading em { display: block; font-style: italic; font-weight: 700; color: var(--st-coral); }
+.du-streams-intro {
+  margin: 0;
+  max-width: 54ch;
+  padding-left: clamp(18px, 2vw, 28px);
+  border-left: 2px solid var(--st-coral);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(14px, 1.15vw, 17px);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* ---------- photograph ---------- */
+.du-streams-feature {
+  grid-area: photo;
+  position: relative;
+  min-height: 460px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.du-streams-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 55%;
+}
+
+/* ---------- ruled list ---------- */
+.du-tiles {
+  grid-area: list;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--st-line);
+}
+.du-tile-item { display: flex; border-top: 1px solid var(--st-line); }
+
+.du-tile {
+  --chip: #F8E5DA;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 40px;
+  align-items: center;
+  column-gap: clamp(16px, 1.8vw, 24px);
+  margin-block: 5px;
+  padding: 10px 12px 10px 10px;
+  border-radius: 14px;
+  color: #fff;
+  text-decoration: none;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.du-tile-item:nth-child(2) .du-tile { --chip: #E4ECF5; }
+.du-tile-item:nth-child(3) .du-tile { --chip: #F68A68; }
+.du-tile-item:nth-child(4) .du-tile { --chip: #FBF3F3; }
+
+.du-tile-icon {
+  box-sizing: border-box;
+  width: 56px;
+  height: 56px;
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--chip);
+  color: var(--st-maroon);
+}
+.du-tile-text { display: grid; gap: 4px; min-width: 0; }
+.du-tile-title {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(16px, 1.4vw, 20px);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.du-tile-sub {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(13px, 1vw, 14.5px);
+  line-height: 1.4;
+  opacity: 0.8;
+}
+.du-tile-pipe { margin-inline: 0.35em; color: var(--st-coral); }
+
+.du-tile-arrow {
+  box-sizing: border-box;
+  width: 40px;
+  height: 40px;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.du-tile:focus-visible { outline: 2px solid var(--st-coral); outline-offset: 2px; background: #fff; color: var(--st-maroon); }
+.du-tile:focus-visible .du-tile-arrow { background: var(--st-terra); border-color: var(--st-terra); color: #fff; }
+@media (hover: hover) and (pointer: fine) {
+  .du-tile:hover { background: #fff; color: var(--st-maroon); }
+  .du-tile:hover .du-tile-arrow { transform: rotate(-45deg); background: var(--st-terra); border-color: var(--st-terra); color: #fff; }
+}
+
+/* ---------- tablet: heading, photograph, list ---------- */
+@media (max-width: 991.98px) {
+  .du-streams-inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "copy" "photo" "list";
+    grid-template-rows: none;
+  }
+  .du-streams-feature { min-height: clamp(260px, 42vw, 400px); }
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 767.98px) {
+  .du-streams { padding-block: 56px 64px; }
+  .du-streams-inner { grid-template-areas: "copy" "list"; row-gap: 28px; }
+  .du-streams-feature { display: none; }
+  section#duStreams .du-streams-heading { font-size: clamp(30px, 8.4vw, 38px); }
+  .du-streams-intro { font-size: 15px; }
+  .du-tile { grid-template-columns: 48px minmax(0, 1fr) 34px; column-gap: 14px; margin-block: 4px; padding: 10px 4px; }
+  .du-tile-icon { width: 48px; height: 48px; padding: 7px; }
+  .du-tile-arrow { width: 34px; height: 34px; padding: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .du-tile, .du-tile-arrow { transition: none; }
+}

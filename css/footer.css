@@ -1,0 +1,351 @@
+/* ========================================================================
+   SITE FOOTER — shared by every page, exactly one window tall
+   Maroon ground: studio details and links, then the studio's name set
+   edge to edge as the background of the lower part.
+   Palette: maroon #401020 · blush #FBF3F3 · peach #E9B39D · coral #F68A68
+   ======================================================================== */
+.du-footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: #401020;
+  color: #FBF3F3;
+  font-family: var(--font-sans);
+  text-align: left;
+}
+
+/* the top padding clears the floating navbar */
+.ft-wrap {
+  box-sizing: border-box;
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: calc(var(--container-w, 1200px) + 2 * var(--gutter-x, 20px));
+  margin: 0 auto;
+  padding: clamp(86px, 12vh, 112px) var(--gutter-x, 20px) 0;
+}
+
+.du-footer a:focus-visible,
+.du-footer button:focus-visible { outline: 2px solid #F68A68; outline-offset: 3px; }
+
+/* ---- upper area ---- */
+.ft-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 2.2fr) minmax(0, 1.35fr);
+  grid-template-areas: 'brand nav studio';
+  gap: clamp(20px, 3.4vw, 52px);
+  align-items: start;
+  margin-bottom: auto; /* spare height goes to the drawing above the base line */
+}
+
+.ft-brand { grid-area: brand; }
+
+.ft-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.ft-mark { display: grid; place-items: center; flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; background: #FBF3F3; }
+.ft-mark img { width: 28px; height: 28px; }
+
+.du-footer .ft-intro {
+  max-width: 34ch;
+  margin: clamp(10px, 2.2vh, 20px) 0 0;
+  padding-left: 14px;
+  border-left: 2px solid #B84D4C;
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(251, 243, 243, 0.86);
+}
+.du-footer .ft-disciplines { display: flex; flex-wrap: wrap; gap: 0 18px; margin: clamp(8px, 1.6vh, 14px) 0 0; font-size: 12.5px; line-height: 1.8; color: #E9B39D; }
+.ft-disciplines span { white-space: nowrap; }
+
+/* pill button with its arrow in a circle */
+.ft-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  margin-top: clamp(12px, 2.4vh, 22px);
+  padding: 4px 4px 4px 22px;
+  border-radius: 999px;
+  background: #fff;
+  color: #401020;
+  font: 700 14px/1.2 var(--font-sans);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.3s ease;
+}
+.ft-btn:hover { background: #F8E5DA; }
+.ft-btn-arrow { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #C33E30; color: #fff; transition: rotate 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+.ft-btn:hover .ft-btn-arrow { rotate: -45deg; }
+
+/* ---- link columns ---- */
+.ft-nav {
+  grid-area: nav;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 18px 18px;
+}
+.ft-tabs { display: none; }
+
+.du-footer .ft-head {
+  margin: 0 0 8px;
+  padding: 0 0 8px;
+  border-bottom: 1px solid rgba(251, 243, 243, 0.16);
+  font: 700 14.5px/1.3 var(--font-sans);
+  letter-spacing: 0;
+  text-transform: none;
+  color: #E9B39D;
+}
+
+.du-footer .ft-list { margin: 0; padding: 0; list-style: none; }
+
+.ft-link {
+  display: inline-block;
+  padding: clamp(3px, 0.75vh, 7px) 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: rgba(251, 243, 243, 0.84);
+  text-decoration: none;
+  transition: color 0.25s ease, translate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ft-link:hover,
+.ft-link:focus-visible { color: #F68A68; translate: 4px 0; }
+.ft-link[aria-current="page"] { color: #fff; font-weight: 700; }
+.ft-link[aria-current="page"]::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: #F68A68; vertical-align: 1px; }
+
+/* ---- studio details ---- */
+.ft-studio { grid-area: studio; }
+.ft-address { font-style: normal; }
+.ft-contact {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-height: clamp(38px, 5.4vh, 46px);
+  padding: 3px 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: rgba(251, 243, 243, 0.86);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color 0.25s ease;
+}
+.ft-contact i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: rgba(251, 243, 243, 0.1); color: #E9B39D; transition: background-color 0.25s ease, color 0.25s ease; }
+.ft-contact svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ft-contact:hover,
+.ft-contact:focus-visible { color: #fff; }
+.ft-contact:hover i,
+.ft-contact:focus-visible i { background: #F68A68; color: #401020; }
+
+.du-footer .du-social { gap: 8px; margin-top: clamp(8px, 1.8vh, 16px); }
+.du-footer .du-social-link { width: 42px; height: 42px; border-color: rgba(251, 243, 243, 0.3); background: transparent; color: #FBF3F3; }
+.du-footer .du-social-link:hover,
+.du-footer .du-social-link:focus-visible { border-color: #F68A68; background: #F68A68; color: #401020; }
+
+/* ---- base line ---- */
+.ft-base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  position: relative;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(251, 243, 243, 0.16);
+}
+/* an elevation of the brick studio building, standing on this line */
+.ft-base::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 4px);
+  height: clamp(100px, 22vh, 240px);
+  z-index: -1;
+  background: url('../assets/img/arch/elevation.svg') center bottom / contain no-repeat;
+  opacity: 0.2;
+  pointer-events: none;
+}
+.du-footer .ft-base p { margin: 0; font-size: 12.5px; line-height: 1.5; color: rgba(251, 243, 243, 0.72); }
+.ft-up {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 3px 3px 3px 18px;
+  border: 1px solid rgba(251, 243, 243, 0.3);
+  border-radius: 999px;
+  background: transparent;
+  color: #FBF3F3;
+  font: 700 13px/1 var(--font-sans);
+  cursor: pointer;
+  transition: border-color 0.25s ease;
+}
+.ft-up span:last-child { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #FBF3F3; color: #401020; transition: translate 0.3s ease, background-color 0.3s ease; }
+.ft-up:hover { border-color: #F68A68; }
+.ft-up:hover span:last-child { background: #F68A68; translate: 0 -2px; }
+
+/* ---- the name: as wide as the window, limited by its height on short screens ---- */
+.ft-sign {
+  position: relative;
+  box-sizing: border-box;
+  container-type: inline-size;
+  width: 100%;
+  padding: clamp(6px, 2vh, 24px) clamp(10px, 1.6vw, 28px) clamp(2px, 0.8vh, 10px);
+  user-select: none;
+}
+/* a warm light rising behind the letters */
+.ft-sign::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 62vh;
+  z-index: -1;
+  background: radial-gradient(ellipse 62% 70% at 50% 100%, rgba(195, 62, 48, 0.5), rgba(184, 77, 76, 0.18) 48%, transparent 76%);
+  pointer-events: none;
+}
+.du-footer .ft-word {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.24em;
+  margin: 0;
+  font: 700 min(13.4cqi, 30vh)/1 var(--font-sans);
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+.ft-w { display: inline-block; --ft-top: #FBF3F3; --ft-low: rgba(251, 243, 243, 0.16); color: var(--ft-top); }
+.ft-w--open { font-style: italic; --ft-top: #F68A68; --ft-low: rgba(246, 138, 104, 0.2); }
+/* each letter fades into the ground; the padding keeps italics and descenders unclipped */
+.ft-l {
+  display: inline-block;
+  margin: 0 -0.09em;
+  padding: 0 0.09em 0.16em;
+  background: linear-gradient(180deg, var(--ft-top) 28%, var(--ft-low) 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ---- entrance (classes are only added by js/footer.js, so nothing hides without it) ---- */
+.ft-anim [data-ft] { transition: opacity 0.7s ease, translate 0.9s cubic-bezier(0.22, 1, 0.36, 1); transition-delay: var(--d, 0s); }
+.ft-anim [data-ft]:not(.is-in) { opacity: 0; translate: 0 28px; }
+
+/* the elevation is drawn in from left to right */
+.ft-anim .ft-base::before { transition: clip-path 2.4s cubic-bezier(0.45, 0, 0.25, 1); clip-path: inset(0 0 0 0); }
+.ft-anim .ft-base:not(.is-in)::before { clip-path: inset(0 100% 0 0); }
+
+/* letters start loose, then settle into the name */
+.ft-anim .ft-l { transition: opacity 0.6s ease, translate 1s cubic-bezier(0.22, 1, 0.36, 1), rotate 1s cubic-bezier(0.22, 1, 0.36, 1); transition-delay: calc(var(--i) * 60ms); }
+.ft-anim .ft-sign:not(.is-in) .ft-l { opacity: 0; translate: 0 var(--y); rotate: var(--r); }
+.ft-anim .ft-sign.is-done .ft-l { transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1); transition-delay: 0s; }
+@media (hover: hover) and (pointer: fine) {
+  .ft-sign.is-done .ft-l:hover { translate: 0 -0.06em; --ft-low: var(--ft-top); }
+}
+
+/* ---- short laptop screens ---- */
+@media (min-width: 700px) and (max-height: 720px) {
+  .du-footer .ft-disciplines { display: none; }
+}
+
+/* with less height the drawing is smaller and stands to the right, clear of the long list */
+@media (min-width: 1000px) and (max-height: 819.98px) {
+  .ft-base::before { height: clamp(62px, calc(100vh - 586px), 150px); background-position: right bottom; }
+}
+
+/* ---- tablet ---- */
+@media (min-width: 700px) and (max-width: 999.98px) {
+  .ft-top {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: 'brand studio' 'nav nav';
+    row-gap: clamp(14px, 2.4vh, 32px);
+  }
+}
+
+/* ---- phones: one button, tabbed links, compact contacts (the navbar already shows the logo) ---- */
+@media (max-width: 699.98px) {
+  .ft-wrap { padding-top: 78px; padding-bottom: 10px; }
+  .ft-top { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'brand' 'nav' 'studio'; gap: clamp(10px, 1.9vh, 18px); }
+
+  .du-footer .ft-logo,
+  .du-footer .ft-intro,
+  .du-footer .ft-disciplines { display: none; }
+  .ft-btn { display: flex; justify-content: space-between; margin-top: 0; }
+
+  /* without js the three lists simply sit side by side */
+  .ft-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; }
+  .ft-link { display: flex; align-items: center; min-height: 30px; padding: 0; }
+
+  .ft-nav.is-tabbed { display: block; }
+  .ft-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 999px; background: rgba(251, 243, 243, 0.08); }
+  .ft-nav:not(.is-tabbed) .ft-tabs { display: none; }
+  .ft-tab { min-height: 36px; padding: 0 6px; border: 0; border-radius: 999px; background: transparent; color: #E9B39D; font: 700 13px/1 var(--font-sans); cursor: pointer; transition: background-color 0.25s ease, color 0.25s ease; }
+  .ft-tab[aria-pressed="true"] { background: #FBF3F3; color: #401020; }
+  .du-footer .ft-nav.is-tabbed .ft-head { display: none; }
+  .ft-nav.is-tabbed .ft-col:not(.is-on) { display: none; }
+  /* room for four rows, so switching tabs never moves what follows */
+  .du-footer .ft-nav.is-tabbed .ft-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: var(--ft-row, 38px); align-content: start; column-gap: 18px; height: calc(4 * var(--ft-row, 38px)); margin-top: 4px; }
+  .ft-nav.is-tabbed .ft-link { height: 100%; }
+
+  .du-footer .ft-studio .ft-head { display: none; }
+  .ft-address { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-top: clamp(8px, 1.4vh, 14px); border-top: 1px solid rgba(251, 243, 243, 0.16); }
+  .ft-contact { font-size: 12.5px; min-height: 42px; }
+  .ft-contact:first-child { grid-column: 1 / -1; padding: 0; }
+  /* phone and email become two buttons; the number and address stay readable to screen readers */
+  .ft-contact:not(:first-child) { display: flex; justify-content: center; padding: 4px; border: 1px solid rgba(251, 243, 243, 0.3); border-radius: 999px; }
+  .ft-contact:not(:first-child) > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ft-contact:not(:first-child)::after { font-weight: 700; font-size: 13px; }
+  .ft-contact[href^="tel:"]::after { content: 'Call us'; }
+  .ft-contact[href^="mailto:"]::after { content: 'Email us'; }
+  .du-footer .du-social { justify-content: space-between; margin-top: 8px; }
+  .du-footer .du-social li { flex: 1; }
+  .du-footer .du-social-link { width: 100%; border-radius: 999px; height: 40px; }
+
+  .ft-sign { padding-inline: 12px; }
+
+  .ft-base { flex-wrap: nowrap; padding: 8px 0; }
+  .ft-base::before { height: 84px; opacity: 0.24; }
+  .du-footer .ft-base p + p { display: none; }
+  .ft-up { justify-content: center; width: 44px; padding: 3px; }
+  .ft-up span:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+/* ---- tall phones: the name stacks, sized by the width or by the height that is left ---- */
+@media (max-width: 699.98px) and (min-height: 900px) {
+  .du-footer .ft-word { flex-direction: column; align-items: center; gap: 0; font-size: 20cqi; line-height: 0.92; }
+  .ft-w { font-size: min(31.5cqi, calc((100vh - 720px) * 0.58)); font-size: min(31.5cqi, calc((100svh - 720px) * 0.58)); }
+  .ft-w--open { font-size: min(23.5cqi, calc((100vh - 720px) * 0.43)); font-size: min(23.5cqi, calc((100svh - 720px) * 0.43)); }
+}
+
+/* ---- short phones ---- */
+@media (max-width: 699.98px) and (max-height: 759.98px) {
+  .ft-base::before { display: none; } /* no clear room for the drawing */
+}
+@media (max-width: 699.98px) and (max-height: 740px) {
+  .ft-wrap { --ft-row: 32px; padding-top: 72px; }
+}
+@media (max-width: 699.98px) and (max-height: 599.98px) {
+  .ft-wrap { --ft-row: 28px; padding-top: 68px; }
+  .du-footer .du-social { margin-top: 4px; }
+  .ft-sign { padding-top: 2px; padding-bottom: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .du-footer *,
+  .du-footer *::before { transition: none !important; }
+}

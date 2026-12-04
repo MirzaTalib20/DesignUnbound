@@ -1,0 +1,41 @@
+/* ========================================================================
+   DESIGN UNBOUND — SHARED BRAND PALETTE & TOKENS
+   ======================================================================== */
+:root {
+  --du-white: #FFFFFF;
+  --du-powder: #8FAACB;
+  --du-red: #C33E30;
+  --du-coral: #B96F61;
+  --du-burgundy: #310C1B;
+  --du-bg-type: #E9E9E9;
+  --du-ink-soft: rgba(49, 12, 27, 0.72);
+  --du-hairline: rgba(49, 12, 27, 0.12);
+
+  --font-display: 'Century Gothic', 'URW Gothic', 'Avant Garde', system-ui, -apple-system, sans-serif;
+  --font-editorial: 'Century Gothic', 'URW Gothic', 'Avant Garde', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Century Gothic', 'URW Gothic', 'Avant Garde', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Century Gothic', 'URW Gothic', 'Avant Garde', system-ui, -apple-system, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--du-white);
+  color: var(--du-burgundy);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+/* Section-specific tokens */
+:root {
+  --du-line-dark: rgba(49, 12, 27, 0.16);
+  --du-line-light: rgba(255, 255, 255, 0.28);
+  --du-hairline-soft: rgba(49, 12, 27, 0.08);
+  --font-serif: 'Century Gothic', 'URW Gothic', 'Avant Garde', system-ui, -apple-system, sans-serif;
+}

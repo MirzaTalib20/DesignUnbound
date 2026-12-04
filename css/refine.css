@@ -1,0 +1,95 @@
+/* ==========================================================================
+   Refine — removes decoration that says nothing.
+   Loaded last on every page, so these rules sit on top of the section styles.
+
+   1. Numbering, fake drawing labels and captions that were pure ornament are hidden
+      (the ones tied to scroll animations stay in the markup but never show).
+   2. Coloured bars, frames, corner marks and stacked shapes on photographs are hidden.
+   3. Wide-tracked, all-caps labels become ordinary sentence-case text. A few stay as they were:
+      the hero eyebrow, the discipline line, buttons, navbar, footer and the "x / y" slide counters.
+   ========================================================================== */
+
+/* ---- 1. numbering and ornamental labels (kept in the DOM only because scroll scripts address them) ---- */
+.du-zone-num-mask, .du-marker-code, .du-num-mask, .du-row-num-mask,
+.du-photo-caption, .du-vertical-label, .du-vertical-spine { display: none !important; }
+
+/* ---- 2. decorative shapes ---- */
+/* home */
+.du-geo-powder, .du-geo-red-bar, .du-geo-red-square, .du-geo-coral-frame,
+.du-spine-line, .du-spine-dot,
+.du-p-geo, .du-panel-geo, .du-zone-geo-a, .du-zone-geo-b,
+.du-why-frame-accent, .du-why-frame-accent-br,
+/* about */
+.du-intro-geo-blue, .du-intro-geo-red, .du-phil-geo,
+/* services */
+.du-hero-crosshair, .du-hero-geo-coral, .du-hero-geo-powder, .du-collab-geo-coral, .du-design-geo-frame, .du-collab-svg,
+/* projects + contact heroes */
+.du-hero-geo-blue, .du-hero-geo-red, .du-hero-lines-svg, .du-hero-grid-svg,
+/* speciality */
+.du-debri-geo-block, .du-lime-svg-frame, .du-rammed-strata-svg { display: none !important; }
+
+/* ---- 3. tracked all-caps labels become plain text ---- */
+body :is(
+  [class*="eyebrow"]:not(.du-hero-eyebrow),
+  [class*="kicker"], [class*="-hint"], [class*="-tag"], [class*="-badge"], [class*="-note"], [class*="-meta"], [class*="-status"],
+  [class*="-label"]:not(.du-float-label):not(.du-channel-label):not(.du-cursor-label),
+  .du-about-index, .du-stage-label, .du-p-meta, .du-subnav-link, .du-impact-label, .du-metrics-label, .du-intro-llp, .du-phil-pill-line,
+  .du-phil-swatch-label, .du-placeholder-slot-title, .du-member-role, .du-training-foot-note, .du-scroll-cue-label,
+  .du-proj-cat-badge, .du-proj-loc, .du-featured-slide-cat, .du-detail-label, .du-cseb-cap, .du-triptych-tag, .du-compare-badge,
+  .du-indicator-kicker, .du-pillar-kicker, .du-closing-kicker, .du-row-kicker
+):not(footer *, .du-footer *, .nb *, .nb-panel *, button, a) {
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
+  font-size: 12.5px;
+}
+
+/* ---- layout repairs after the removals above ---- */
+/* home About: the centre "spine" column is gone, so the grid is just photo + text */
+.du-about-stage::before { display: none; }
+@media (min-width: 900px) {
+  .du-about-grid { grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr); }
+}
+
+/* ---- more ornaments: accent bars, heading underlines, eyebrow rules, corner marks, colour chips ---- */
+.du-card::before, .du-train-panel::before, .du-row-bg::after, .du-portrait-frame::after,
+.du-exec-photo-frame::before, .du-exec-photo-frame::after,
+.du-copy-rule, .du-intro-rule, .du-srv-hero-rule, .du-hero-rule,
+.du-eyebrow-rule, .du-manifesto-blocks { display: none !important; }
+body :is([class*="eyebrow"]):not(.du-hero-eyebrow)::before { display: none !important; }
+
+/* grids that used to reserve a column for a number */
+.du-row-trigger { grid-template-columns: minmax(0, 1fr) minmax(290px, 38%); }
+.du-disc-btn { grid-template-columns: minmax(0, 1fr) 28px; }
+.du-phil-row { grid-template-columns: minmax(0, auto) minmax(180px, 1fr) clamp(150px, 17vw, 240px); }
+.du-benefit-row { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 1023.98px) {
+  .du-row-trigger { grid-template-columns: minmax(0, 1fr); }
+  .du-phil-item:nth-child(n) .du-phil-row { grid-template-columns: minmax(0, auto) minmax(0, 1fr) 140px; }
+  .du-disc-btn { grid-template-columns: minmax(0, 1fr) 22px; }
+  .du-disc-detail { padding-left: 16px; }
+}
+
+/* titles that were tracked caps: same size, plain case */
+.du-benefit-title { text-transform: none; letter-spacing: 0.01em; }
+
+/* ---- one heading per section: small labels sitting above a section's h2 are hidden ----
+   (kept in the DOM because the section scripts address several of them by id) */
+.du-stage-label, .du-stage-editorial,
+.du-impact-label, .du-metrics-label, .du-streams-eyebrow,
+.du-goals-header .du-eyebrow, .du-why-content > .du-eyebrow,
+.du-closing-kicker { display: none !important; }
+
+/* ---- no decorative rules attached to headings or their labels (the lines that trailed or topped them) ---- */
+.du-about .du-about-heading::after,
+.du-lead-editorial::after,
+.du-impact-overline::after,
+.du-streams-intro::before,
+.du-hero-eyebrow::before,
+.du-hero-kicker-h1::before,
+.du-eyebrow::before,
+[class*="eyebrow"]::after { content: none !important; display: none !important; }
+.du-spec-eyebrow-bar, .du-eyebrow-rule { display: none !important; }
+/* the About heading was a flex row only to hold its trailing line: back to a normal block */
+.du-about .du-about-heading { display: block; }
+/* labels that sat before a line no longer need the gap */
+.du-lead-editorial, .du-impact-overline, section#duSpeciality .du-spec-eyebrow { gap: 0; }

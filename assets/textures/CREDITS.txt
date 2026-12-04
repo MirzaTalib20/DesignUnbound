@@ -1,0 +1,13 @@
+Photographic PBR texture sets from Poly Haven (https://polyhaven.com), released under CC0 (public domain).
+brick_*    Red Brick 03       by Rob Tuytel
+stone_*    Rock Wall 08       by Amal Kumar
+timber_*   Brown Planks 03    (Poly Haven)
+plaster_*  Beige Wall 001     (Poly Haven)
+_diff = colour, _rough = roughness, _disp = height (used as the bump map). 1k JPEG.
+
+Foliage and grass from ambientCG (https://ambientcg.com), released under CC0 (public domain).
+leaf_green_*   Leaf Set 022 (colour + opacity atlas of photographed leaves)
+leaf_autumn_*  Leaf Set 028 (colour + opacity atlas of photographed maple leaves)
+grass_*        Grass 005, downsized to 512 px (colour, roughness, height)
+
+Paths, from Poly Haven (CC0): gravel_* = Gravel Floor 02, flag_* = Slate Floor 02 (both downsized to 512 px).

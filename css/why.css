@@ -1,0 +1,182 @@
+/* ========================================================================
+   SECTION 09 — WHY CHOOSE US
+   Desktop: heading, a wide photograph that opens from the centre as you scroll, and the four reasons
+   in a row along a horizontal progress line (the section is pinned while the line fills).
+   Tablet & phones: heading, photograph, then the reasons stacked along a vertical line.
+   Palette: terracotta #B84D4C · maroon #401020 · text #2E3335 · blush #FBF3F3
+   ======================================================================== */
+.du-why {
+  --wy-text: #2E3335;
+  --wy-terra: #B84D4C;
+  --wy-maroon: #401020;
+  --wy-blush: #FBF3F3;
+
+  position: relative;
+  width: 100%;
+  background: var(--du-white);
+  color: var(--wy-text);
+}
+
+.du-why-stage {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 620px;
+  display: flex;
+  background: var(--du-white);
+  padding: calc(var(--nav-h, 80px) + 12px) 0 28px;
+  overflow: hidden;
+}
+
+.du-why-grid {
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 3vh, 30px);
+}
+/* the wrapper dissolves so heading, photograph and reasons can be ordered in one column */
+.du-why-content { display: contents; }
+section#duWhy .du-why-content > .du-eyebrow { display: none; }
+
+/* ---------- heading ---------- */
+section#duWhy .du-why-heading {
+  order: 1;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(28px, 3vw, 44px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--wy-maroon);
+}
+section#duWhy .du-why-heading em { display: block; font-style: italic; font-weight: 700; color: var(--wy-terra); }
+
+/* ---------- photograph ---------- */
+.du-why-media { order: 2; position: relative; flex: 1 1 0; min-height: 200px; }
+.du-why-frame-track { position: absolute; inset: 0; border-radius: 24px; overflow: hidden; background: var(--wy-blush); }
+.du-why-frame-accent, .du-why-frame-accent-br { display: none; }
+.du-why-mask { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 24px; }
+.du-why-img-hover { width: 100%; height: 100%; transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+.du-why-stage[data-hover-benefit="0"] .du-why-img-hover { transform: scale(1.04) translate3d(8px, 0, 0); }
+.du-why-stage[data-hover-benefit="1"] .du-why-img-hover { transform: scale(1.04) translate3d(3px, 0, 0); }
+.du-why-stage[data-hover-benefit="2"] .du-why-img-hover { transform: scale(1.04) translate3d(-3px, 0, 0); }
+.du-why-stage[data-hover-benefit="3"] .du-why-img-hover { transform: scale(1.04) translate3d(-8px, 0, 0); }
+.du-why-img {
+  position: absolute;
+  left: 0;
+  top: -10%;
+  display: block;
+  width: 100%;
+  height: 120%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ---------- progress line + four reasons ---------- */
+.du-benefits-wrap { order: 3; position: relative; padding-top: 22px; }
+.du-rail-track-v {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 5px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(64, 16, 32, 0.1);
+}
+.du-rail-fill-v {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--wy-terra);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.du-benefits-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--grid-gap, 20px);
+}
+.du-benefit {
+  position: relative;
+  padding: 16px 20px 18px;
+  border-radius: 16px;
+  background: var(--wy-blush);
+  color: var(--wy-text);
+  cursor: pointer;
+  outline: none;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+.du-benefit:focus-visible { outline: 2px solid var(--wy-terra); outline-offset: 3px; }
+/* marker seated on the line above each reason */
+.du-benefit-dot {
+  position: absolute;
+  left: 20px;
+  top: -22px;
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--wy-terra);
+  border-radius: 50%;
+  background: #fff;
+  transition: background-color 0.35s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.du-benefit-row { display: grid; grid-template-columns: minmax(0, 1fr); }
+section#duWhy .du-benefit-title {
+  margin: 0 0 6px;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(16px, 1.35vw, 19px);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--wy-maroon);
+}
+.du-benefit-desc {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(13px, 1.05vw, 15px);
+  line-height: 1.45;
+}
+.du-benefit.is-active { background: var(--wy-maroon); color: #fff; }
+section#duWhy .du-benefit.is-active .du-benefit-title { color: #fff; }
+.du-benefit.is-active .du-benefit-dot { background: var(--wy-terra); transform: scale(1.35); }
+
+/* ---------- tablet & phones: unpinned, vertical line ---------- */
+@media (max-width: 1023.98px) {
+  .du-why-stage { height: auto; min-height: 0; padding-block: 64px; overflow: visible; }
+  .du-why-grid { gap: 24px; }
+  .du-why-media { flex: none; height: clamp(240px, 46vw, 420px); }
+
+  .du-benefits-wrap { padding: 0 0 0 30px; }
+  .du-rail-track-v { left: 5px; right: auto; top: 8px; bottom: 8px; width: 4px; height: auto; }
+  .du-rail-fill-v { transform-origin: top center; transform: scaleY(0); }
+  .du-benefits-list { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .du-benefit-dot { left: -30px; top: 22px; }
+}
+@media (max-width: 767.98px) {
+  .du-why-stage { padding-block: 56px 64px; }
+  section#duWhy .du-why-heading { font-size: clamp(28px, 7.8vw, 36px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .du-why-img-hover, .du-benefit, .du-benefit-dot { transition: none; }
+  .du-rail-fill-v { transform: none; }
+}
+
+/* benefit icons */
+.du-benefit-row { grid-template-columns: 44px minmax(0, 1fr); column-gap: 16px; align-items: start; }
+.du-benefit-icon { width: 44px; height: 44px; color: var(--wy-terra); transition: color 0.35s ease; }
+.du-benefit.is-active .du-benefit-icon { color: #fff; }
+@media (max-width: 767.98px) {
+  .du-benefit-row { grid-template-columns: 36px minmax(0, 1fr); column-gap: 12px; }
+  .du-benefit-icon { width: 36px; height: 36px; }
+}

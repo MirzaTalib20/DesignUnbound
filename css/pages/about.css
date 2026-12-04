@@ -1,0 +1,622 @@
+/* ========================================================================
+   DESIGN UNBOUND LLP — BRAND PALETTE & DESIGN TOKENS
+   Powder Blue #8FAACB · Architectural Red #C33E30 · Dusty Coral #B96F61
+   Deep Burgundy #310C1B · White #FFFFFF
+   ======================================================================== */
+:root {
+  --du-white: #FFFFFF;
+  --du-powder: #8FAACB;
+  --du-red: #C33E30;
+  --du-coral: #B96F61;
+  --du-burgundy: #310C1B;
+
+  --du-ink-soft: rgba(49, 12, 27, 0.74);
+  --du-ink-muted: rgba(49, 12, 27, 0.52);
+  --du-hairline: rgba(49, 12, 27, 0.13);
+  --du-hairline-strong: rgba(49, 12, 27, 0.28);
+
+  --font-display: 'Century Gothic', 'URW Gothic', 'Avant Garde', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Century Gothic', 'URW Gothic', 'Avant Garde', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Century Gothic', 'URW Gothic', 'Avant Garde', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Century Gothic', 'URW Gothic', 'Avant Garde', system-ui, -apple-system, sans-serif;
+
+  --nav-h: 74px;
+  --container-max: 1400px;
+  --gutter-x: clamp(20px, 5vw, 76px);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-h);
+  background: var(--du-white);
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--du-white);
+  color: var(--du-burgundy);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}/* ========================================================================
+   CONSISTENT DESIGN UNBOUND NAVIGATION
+   ======================================================================== */
+
+.du-logo-mark {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+/* ========================================================================
+   SECTION 01 — ABOUT HERO
+   Blush ground. Heading and studio description side by side, one wide photograph underneath, and the
+   studio's belief on a terracotta panel resting on the photograph's lower corner.
+   Palette: blush #FBF3F3 · text #2E3335 · terracotta #B84D4C · maroon #401020
+   ======================================================================== */
+section#about-studio {
+  width: 100%;
+  background: #FBF3F3;
+  color: #2E3335;
+  padding: calc(var(--nav-h) + 16px) var(--gutter-x) 28px;
+}
+
+section#about-studio .du-intro-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: "title text" "photo photo";
+  column-gap: clamp(32px, 5vw, 72px);
+  row-gap: clamp(20px, 3.5vh, 36px);
+  width: 100%;
+  max-width: var(--container-w, 1200px);
+  height: max(560px, calc(100svh - var(--nav-h) - 44px));
+  margin: 0 auto;
+}
+/* the wrappers dissolve so each piece can be placed on the one grid */
+section#about-studio :is(.du-intro-split, .du-intro-paragraphs) { display: contents; }
+
+section#about-studio .du-intro-heading {
+  grid-area: title;
+  align-self: center;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(38px, 5vw, 70px);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  color: #401020;
+}
+section#about-studio .du-intro-heading em { display: block; font-style: italic; font-weight: 700; color: #B84D4C; }
+
+section#about-studio .du-intro-paragraphs p:first-child {
+  grid-area: text;
+  align-self: center;
+  max-width: 42ch;
+  margin: 0;
+  padding-left: clamp(18px, 2vw, 28px);
+  border-left: 2px solid #B84D4C;
+  font-size: clamp(15px, 1.35vw, 19px);
+  line-height: 1.7;
+  color: #2E3335;
+}
+
+section#about-studio .du-intro-photo {
+  grid-area: photo;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: auto;
+  object-fit: cover;
+  object-position: 50% 48%;
+  border-radius: 24px;
+}
+
+/* the belief: a terracotta panel with the studio's breeze lines, set into the photograph's corner */
+section#about-studio .du-intro-paragraphs p + p {
+  grid-area: photo;
+  align-self: end;
+  justify-self: start;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  max-width: min(460px, calc(100% - 40px));
+  margin: 0 0 20px 20px;
+  padding: clamp(22px, 2.4vw, 34px);
+  border-radius: 18px;
+  background: linear-gradient(150deg, #CC5A42 0%, #B84D4C 55%, #A33F46 100%);
+  color: #fff;
+  font-weight: 700;
+  font-style: italic;
+  font-size: clamp(19px, 1.9vw, 27px);
+  line-height: 1.35;
+  text-wrap: balance;
+  box-shadow: 0 24px 40px -24px rgba(64, 16, 32, 0.6);
+}
+section#about-studio .du-intro-paragraphs p + p::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url('../../assets/img/arch/jaali.svg') right top / 48px 48px;
+  opacity: 0.3;
+  -webkit-mask-image: linear-gradient(to left, #000, transparent 62%);
+  mask-image: linear-gradient(to left, #000, transparent 62%);
+  pointer-events: none;
+}
+
+/* tablet and phones: one column */
+@media (max-width: 991.98px) {
+  section#about-studio { padding-bottom: 56px; }
+  section#about-studio .du-intro-inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto clamp(280px, 52vw, 480px);
+    grid-template-areas: "title" "text" "photo";
+    row-gap: 22px;
+    height: auto;
+  }
+}
+@media (max-width: 575.98px) {
+  section#about-studio .du-intro-inner { grid-template-rows: auto auto 360px; }
+  section#about-studio .du-intro-heading { font-size: clamp(36px, 11vw, 48px); }
+  section#about-studio .du-intro-paragraphs p + p { max-width: calc(100% - 24px); margin: 0 0 12px 12px; padding: 18px 20px; }
+}
+
+/* ========================================================================
+   SECTION 02 — PHILOSOPHY · 2 x 2 cards
+   Four cards in a two-by-two grid on deep maroon, each with a large light numeral, a ringed icon, a title and a
+   short line. One card is lit at a time: it fills with its accent colour and lifts. The lit card steps through on
+   its own, follows the pointer, and can be tapped or focused (js/pages/about.js toggles .is-on).
+   Phones: a single column.
+   Palette: maroon #401020 · coral #F68A68 · peach #F8E5DA · blue #8FAACB · terracotta #E0786F
+   ======================================================================== */
+section#philosophy {
+  position: relative;
+  width: 100%;
+  color: #fff;
+  padding: calc(var(--nav-h) + 36px) var(--gutter-x) clamp(56px, 10vh, 104px);
+  border: 0;
+  background:
+    radial-gradient(60% 55% at 92% -6%, rgba(246, 138, 104, 0.16), rgba(246, 138, 104, 0) 62%),
+    radial-gradient(55% 50% at -4% 104%, rgba(143, 170, 203, 0.12), rgba(143, 170, 203, 0) 62%),
+    #401020;
+}
+section#philosophy .du-philosophy-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(28px, 5vh, 52px);
+  width: 100%;
+  max-width: var(--container-w, 1200px);
+  margin: 0 auto;
+}
+
+/* small tracked label with a hairline running out to the edge */
+section#philosophy .du-phil-heading {
+  margin: 0;
+  display: flex; align-items: center; gap: clamp(16px, 2.4vw, 32px);
+  font-family: var(--font-sans); font-weight: 500;
+  font-size: 13px; line-height: 1; letter-spacing: 0.32em; text-transform: uppercase;
+  color: rgba(248, 229, 218, 0.8);
+}
+section#philosophy .du-phil-heading::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(248, 229, 218, 0.35), rgba(248, 229, 218, 0)); }
+section#philosophy .du-phil-heading em { display: inline; font-style: normal; font-weight: 500; color: #F68A68; }
+
+/* the grid */
+section#philosophy .du-phil-list {
+  margin: 0; padding: 0; list-style: none;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 24px);
+}
+section#philosophy .du-phil-list li {
+  --accent: #F8E5DA;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr;
+  align-content: start;
+  row-gap: 0;
+  min-height: clamp(220px, 30vh, 300px);
+  padding: clamp(22px, 2.6vw, 36px);
+  border-radius: 24px;
+  border: 1px solid rgba(248, 229, 218, 0.16);
+  background: linear-gradient(160deg, rgba(248, 229, 218, 0.075), rgba(248, 229, 218, 0.02));
+  color: #fff;
+  cursor: pointer;
+  outline: none;
+  overflow: hidden;
+  isolation: isolate;
+  transition: background-color 0.5s ease, border-color 0.5s ease, color 0.5s ease, translate 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.6s ease;
+}
+section#philosophy .du-phil-list li:nth-child(2) { --accent: #E0786F; }
+section#philosophy .du-phil-list li:nth-child(3) { --accent: #8FAACB; }
+section#philosophy .du-phil-list li:nth-child(4) { --accent: #F68A68; }
+section#philosophy .du-phil-list li::before,
+section#philosophy .du-phil-list li::after { content: none; }
+/* accent fill that sweeps up from the bottom when the card is lit */
+section#philosophy .du-phil-list li::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; background: var(--accent);
+  transform: translateY(101%); transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+section#philosophy .du-phil-list li:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.du-phil-num {
+  grid-column: 1; grid-row: 1;
+  font-family: var(--font-sans); font-weight: 300; font-size: clamp(44px, 5.6vw, 84px); line-height: 0.9;
+  letter-spacing: -0.06em; color: var(--accent); transition: color 0.5s ease;
+}
+.du-phil-node {
+  grid-column: 2; grid-row: 1; align-self: start;
+  display: grid; place-items: center; flex: none;
+  width: clamp(48px, 4.6vw, 64px); height: clamp(48px, 4.6vw, 64px); border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--accent) 65%, transparent); color: var(--accent);
+  transition: background-color 0.5s ease, border-color 0.5s ease, color 0.5s ease, rotate 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.du-phil-node svg { width: 54%; height: 54%; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+section#philosophy .du-phil-word {
+  grid-column: 1 / -1; grid-row: 2; align-self: end;
+  margin: clamp(26px, 5vh, 52px) 0 0;
+  font-family: var(--font-sans); font-weight: 500; font-size: clamp(20px, 2.1vw, 29px); line-height: 1.18; letter-spacing: -0.02em;
+  color: #fff; transition: color 0.5s ease;
+}
+.du-phil-desc {
+  grid-column: 1 / -1; grid-row: 3;
+  margin: 10px 0 0; max-width: 46ch;
+  font-family: var(--font-sans); font-weight: 300; font-size: clamp(14.5px, 1.2vw, 17px); line-height: 1.6;
+  color: rgba(255, 255, 255, 0.76); transition: color 0.5s ease;
+}
+
+/* lit card */
+section#philosophy .du-phil-list li.is-on { border-color: var(--accent); translate: 0 -6px; box-shadow: 0 22px 48px -18px rgba(0, 0, 0, 0.55); }
+section#philosophy .du-phil-list li.is-on::before { transform: translateY(0); }
+section#philosophy li.is-on .du-phil-num,
+section#philosophy li.is-on .du-phil-word { color: #401020; }
+section#philosophy li.is-on .du-phil-desc { color: rgba(64, 16, 32, 0.84); }
+section#philosophy li.is-on .du-phil-node { background: #401020; border-color: #401020; color: var(--accent); rotate: 360deg; }
+@media (hover: hover) and (pointer: fine) {
+  section#philosophy .du-phil-list li:hover { border-color: var(--accent); translate: 0 -6px; box-shadow: 0 22px 48px -18px rgba(0, 0, 0, 0.55); }
+  section#philosophy .du-phil-list li:hover::before { transform: translateY(0); }
+  section#philosophy li:hover .du-phil-num, section#philosophy li:hover .du-phil-word { color: #401020; }
+  section#philosophy li:hover .du-phil-desc { color: rgba(64, 16, 32, 0.84); }
+  section#philosophy li:hover .du-phil-node { background: #401020; border-color: #401020; color: var(--accent); rotate: 360deg; }
+}
+/* before the script picks one (or with reduced motion): the first card is lit */
+section#philosophy .du-phil-list:not(:has(.is-on)) li:first-child { border-color: var(--accent); translate: 0 -6px; box-shadow: 0 22px 48px -18px rgba(0, 0, 0, 0.55); }
+section#philosophy .du-phil-list:not(:has(.is-on)) li:first-child::before { transform: translateY(0); }
+section#philosophy .du-phil-list:not(:has(.is-on)) li:first-child .du-phil-num,
+section#philosophy .du-phil-list:not(:has(.is-on)) li:first-child .du-phil-word { color: #401020; }
+section#philosophy .du-phil-list:not(:has(.is-on)) li:first-child .du-phil-desc { color: rgba(64, 16, 32, 0.84); }
+section#philosophy .du-phil-list:not(:has(.is-on)) li:first-child .du-phil-node { background: #401020; border-color: #401020; color: var(--accent); }
+
+/* phones: one column */
+@media (max-width: 767.98px) {
+  section#philosophy .du-phil-heading { font-size: 11.5px; letter-spacing: 0.26em; }
+  section#philosophy .du-phil-list { grid-template-columns: minmax(0, 1fr); }
+  section#philosophy .du-phil-list li { min-height: 0; }
+  section#philosophy .du-phil-word { margin-top: 22px; }
+}
+
+/* ---- entrance: label, then the cards rise in one after another ---- */
+section#philosophy.du-anim .du-phil-heading { opacity: 0; translate: 0 14px; transition: opacity 0.8s ease, translate 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+section#philosophy.du-anim.is-in .du-phil-heading { opacity: 1; translate: 0 0; }
+section#philosophy.du-anim .du-phil-list li { opacity: 0; }
+section#philosophy.du-anim.is-in .du-phil-list li { animation: du-phil-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 0.13s + 0.2s) both; }
+section#philosophy.du-anim.is-done .du-phil-list li { animation: none; opacity: 1; }
+@keyframes du-phil-rise { from { opacity: 0; transform: translateY(34px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  section#philosophy * , section#philosophy *::before { transition: none !important; }
+}
+
+
+/* ========================================================================
+   OUR JOURNEY — TIMELINE
+   One vertical line. On desktop the years and their notes alternate either side of it; on phones the line
+   runs down the left. The line fills as you scroll, each marker lights when the fill reaches it, and the
+   year and note slide in from the sides (js/pages/about.js). Without scripts the line is simply full.
+   Unfilled entries (.is-placeholder) are shown muted with a dashed marker.
+   Palette: terracotta #B84D4C · maroon #401020 · coral #F68A68 · text #2E3335
+   ======================================================================== */
+section#journey {
+  width: 100%;
+  background: var(--du-white);
+  color: #2E3335;
+  padding: calc(var(--nav-h) + 24px) var(--gutter-x) 64px;
+}
+.du-journey-inner { width: 100%; max-width: 1000px; margin: 0 auto; }
+section#journey .du-journey-heading {
+  margin: 0 0 clamp(28px, 5vh, 52px);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(32px, 3.9vw, 54px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-align: center;
+  color: #401020;
+}
+section#journey .du-journey-heading em { font-style: italic; font-weight: 700; color: #B84D4C; }
+
+.du-tl { --p: 1; --axis: 50%; position: relative; margin: 0; padding: 0; list-style: none; }
+.du-tl::before, .du-tl::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: calc(var(--axis) - 2px);
+  width: 4px;
+  border-radius: 999px;
+}
+.du-tl::before { bottom: 0; background: rgba(64, 16, 32, 0.1); }
+.du-tl::after { height: calc(var(--p) * 100%); background: linear-gradient(180deg, #401020, #B84D4C 55%, #F68A68); }
+
+.du-tl-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-content: start;
+  padding-block: clamp(28px, 5vh, 48px);
+}
+.du-tl-card { display: contents; }
+/* marker on the line, level with the year */
+.du-tl-item::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: calc(clamp(28px, 5vh, 48px) + 18px);
+  left: calc(var(--axis) - 12px);
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  border: 4px solid rgba(64, 16, 32, 0.22);
+  border-radius: 50%;
+  background: #fff;
+  transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.45s ease, scale 0.45s cubic-bezier(0.34, 1.9, 0.64, 1);
+}
+.du-tl-item.is-on::before { border-color: #B84D4C; background: #B84D4C; box-shadow: 0 0 0 8px rgba(246, 138, 104, 0.25); scale: 1.1; }
+.du-tl-item.is-placeholder::before { border-style: dashed; border-width: 3px; }
+.du-tl-item.is-placeholder.is-on::before { border-style: solid; }
+
+.du-tl-year {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  justify-self: end;
+  margin: 0;
+  font-weight: 700;
+  font-style: italic;
+  font-size: clamp(40px, 6vw, 84px);
+  line-height: 0.72;
+  padding-top: 0.12em;
+  letter-spacing: -0.03em;
+  color: #B84D4C;
+}
+section#journey .du-tl-title { grid-column: 3; grid-row: 1; margin: 6px 0 8px; font-family: var(--font-sans); font-weight: 700; font-size: clamp(20px, 2.2vw, 28px); line-height: 1.25; letter-spacing: -0.01em; color: #401020; }
+.du-tl-text { grid-column: 3; grid-row: 2; max-width: 40ch; margin: 0; font-size: clamp(14.5px, 1.2vw, 17px); line-height: 1.7; }
+/* every second entry swaps sides */
+.du-tl-item:nth-child(even) .du-tl-year { grid-column: 3; justify-self: start; }
+section#journey .du-tl-item:nth-child(even) .du-tl-title { grid-column: 1; justify-self: end; text-align: right; }
+.du-tl-item:nth-child(even) .du-tl-text { grid-column: 1; justify-self: end; text-align: right; }
+.du-tl-item.is-placeholder .du-tl-year { color: rgba(184, 77, 76, 0.55); }
+section#journey .du-tl-item.is-placeholder .du-tl-title { color: rgba(64, 16, 32, 0.6); }
+.du-tl-item.is-placeholder .du-tl-text { color: rgba(46, 51, 53, 0.65); }
+
+/* ---- entrance: heading rises; year and note slide in from opposite sides ---- */
+section#journey.du-anim .du-journey-heading { opacity: 0; translate: 0 26px; transition: opacity 0.7s ease, translate 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+section#journey.du-anim.is-in .du-journey-heading { opacity: 1; translate: 0 0; }
+section#journey.du-anim :is(.du-tl-year, .du-tl-title, .du-tl-text) { opacity: 0; transition: opacity 0.6s ease, translate 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+section#journey.du-anim .du-tl-year { translate: -60px 0; }
+section#journey.du-anim :is(.du-tl-title, .du-tl-text) { translate: 60px 0; }
+section#journey.du-anim .du-tl-item:nth-child(even) .du-tl-year { translate: 60px 0; }
+section#journey.du-anim .du-tl-item:nth-child(even) :is(.du-tl-title, .du-tl-text) { translate: -60px 0; }
+section#journey.du-anim .du-tl-item.is-in :is(.du-tl-year, .du-tl-title, .du-tl-text) { opacity: 1; translate: 0 0; }
+section#journey.du-anim .du-tl-item.is-in .du-tl-title { transition-delay: 0.12s; }
+section#journey.du-anim .du-tl-item.is-in .du-tl-text { transition-delay: 0.22s; }
+
+/* ---- phones: line on the left, everything to its right ---- */
+@media (max-width: 767.98px) {
+  section#journey { padding-bottom: 48px; }
+  .du-tl { --axis: 12px; }
+  .du-tl-item { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; padding: 22px 0 22px 48px; }
+  .du-tl-item::before { top: 30px; }
+  .du-tl-year, .du-tl-item:nth-child(even) .du-tl-year { grid-column: 1; grid-row: auto; justify-self: start; font-size: clamp(40px, 13vw, 54px); line-height: 1; padding: 0; }
+  section#journey .du-tl-title,
+  section#journey .du-tl-item:nth-child(even) .du-tl-title { grid-column: 1; grid-row: auto; justify-self: start; margin: 10px 0 6px; text-align: left; font-size: 20px; }
+  .du-tl-text, .du-tl-item:nth-child(even) .du-tl-text { grid-column: 1; grid-row: auto; justify-self: start; text-align: left; font-size: 15px; line-height: 1.65; }
+  /* on a narrow screen everything arrives from the right, so nothing crosses the line */
+  section#journey.du-anim .du-tl-item :is(.du-tl-year, .du-tl-title, .du-tl-text),
+  section#journey.du-anim .du-tl-item:nth-child(even) :is(.du-tl-year, .du-tl-title, .du-tl-text) { translate: 44px 0; }
+  section#journey.du-anim .du-tl-item.is-in :is(.du-tl-year, .du-tl-title, .du-tl-text),
+  section#journey.du-anim .du-tl-item.is-in:nth-child(even) :is(.du-tl-year, .du-tl-title, .du-tl-text) { translate: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  section#journey *, section#journey *::before { transition: none !important; }
+}
+
+/* ========================================================================
+   SECTION 03 — OUR TEAM
+   A studio pin-up: one line across the section and each portrait board hanging from it on a cord, at
+   alternating heights. When the section appears the line draws itself and the boards swing into place.
+   (js/pages/about.js adds .du-anim, then .is-in; without it everything is simply shown.)
+   Four across on desktop, two on tablet, one on phones.
+   Palette: blush #FBF3F3 · maroon #401020 · terracotta #B84D4C · coral #F68A68 · powder #8FAACB · peach #E9B39D
+   ======================================================================== */
+section#team {
+  width: 100%;
+  background: #FBF3F3;
+  padding: calc(var(--nav-h) + 8px) var(--gutter-x) 40px;
+  border: 0;
+}
+section#team .du-team-inner { width: 100%; max-width: var(--container-w, 1200px); margin: 0 auto; }
+section#team .du-team-header { margin-bottom: clamp(20px, 3.5vh, 36px); text-align: center; }
+section#team .du-team-heading {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(32px, 3.9vw, 54px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: #401020;
+}
+section#team .du-team-heading em { font-style: italic; font-weight: 700; color: #B84D4C; }
+
+section#team .du-team-grid {
+  --col-gap: clamp(20px, 2.8vw, 40px);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px var(--col-gap);
+  align-items: start;
+}
+
+.du-member { --drop: 44px; --fill: #B84D4C; position: relative; padding-top: var(--drop); }
+.du-member:nth-child(even) { --drop: 86px; }
+.du-member:nth-child(4n + 2) { --fill: #8FAACB; }
+.du-member:nth-child(4n + 3) { --fill: #401020; }
+.du-member:nth-child(4n + 4) { --fill: #E9B39D; }
+/* each board draws its own stretch of the line, so every row has one at any column count */
+.du-member::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: calc(var(--col-gap) / -2);
+  right: calc(var(--col-gap) / -2);
+  height: 2px;
+  background: #401020;
+}
+/* pin */
+.du-member::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: calc(50% - 7px);
+  width: 14px;
+  height: 14px;
+  box-sizing: border-box;
+  border: 3px solid #401020;
+  border-radius: 50%;
+  background: #F68A68;
+}
+
+/* the hanging board; it turns about the pin */
+.du-member-card {
+  position: relative;
+  padding: 10px 10px 0;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 26px 40px -28px rgba(64, 16, 32, 0.55);
+  transform-origin: 50% calc(7px - var(--drop));
+}
+.du-member-card::before {          /* cord */
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: calc(50% - 0.75px);
+  width: 1.5px;
+  height: calc(var(--drop) - 7px);
+  background: #401020;
+}
+section#team .du-portrait-frame {
+  position: relative;
+  width: 100%;
+  height: clamp(250px, 40vh, 340px);
+  aspect-ratio: auto;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--fill);
+}
+.du-portrait-img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: center top; display: none; }
+.du-portrait-img.has-photo { display: block; }
+.du-portrait-placeholder {
+  position: absolute;
+  inset: 0;
+  background: url('../../assets/img/team-placeholder.svg') center bottom / auto 74% no-repeat;
+}
+.du-portrait-placeholder::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('../../assets/img/arch/brick.svg') center top / 64px 40px;
+  opacity: 0.26;
+}
+/* each board shows a different material */
+.du-member:nth-child(4n + 2) .du-portrait-placeholder::before { background: url('../../assets/img/arch/earth.svg') center top / 240px 120px; opacity: 0.34; }
+.du-member:nth-child(4n + 3) .du-portrait-placeholder::before { background: url('../../assets/img/arch/stone.svg') center top / 160px 128px; opacity: 0.24; }
+.du-member:nth-child(4n + 4) .du-portrait-placeholder::before { background: url('../../assets/img/arch/timber.svg') center top / 54px 200px; opacity: 0.32; }
+.du-member-info { padding: 16px 8px 18px; text-align: center; }
+section#team .du-member-name {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(15px, 1.35vw, 19px);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: #401020;
+}
+@media (hover: hover) and (pointer: fine) {
+  section#team .du-member:hover .du-member-card { animation: du-nudge 1.1s ease-in-out; }
+}
+@keyframes du-nudge { 0%, 100% { rotate: 0deg; } 25% { rotate: 2.4deg; } 55% { rotate: -1.4deg; } 80% { rotate: 0.6deg; } }
+
+/* ---- entrance: heading rises, line draws left to right, boards drop and swing to rest ---- */
+section#team.du-anim .du-team-heading { opacity: 0; translate: 0 26px; transition: opacity 0.7s ease, translate 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+section#team.du-anim.is-in .du-team-heading { opacity: 1; translate: 0 0; }
+section#team.du-anim .du-member::before { scale: 0 1; transform-origin: left center; transition: scale 0.35s linear calc(var(--i, 0) * 0.28s + 0.15s); }
+section#team.du-anim .du-member::after { scale: 0; transition: scale 0.35s cubic-bezier(0.34, 1.8, 0.64, 1) calc(var(--i, 0) * 0.28s + 0.35s); }
+section#team.du-anim .du-member-card { opacity: 0; }
+section#team.du-anim .du-member.is-in::before,
+section#team.du-anim .du-member.is-in::after { scale: 1; }
+section#team.du-anim .du-member.is-in .du-member-card { animation: du-hang 1.9s cubic-bezier(0.33, 0, 0.3, 1) calc(var(--i, 0) * 0.28s + 0.4s) both; }
+/* once a board is at rest, hover can swing it again */
+section#team.du-anim .du-member.is-done .du-member-card { opacity: 1; animation: none; }
+@media (hover: hover) and (pointer: fine) {
+  section#team.du-anim .du-member.is-done:hover .du-member-card { animation: du-nudge 1.1s ease-in-out; }
+}
+@keyframes du-hang {
+  0%   { opacity: 0; transform: translateY(-34px) rotate(-14deg); }
+  18%  { opacity: 1; transform: translateY(0) rotate(9deg); }
+  38%  { transform: rotate(-6deg); }
+  56%  { transform: rotate(3.5deg); }
+  72%  { transform: rotate(-2deg); }
+  86%  { transform: rotate(0.8deg); }
+  100% { opacity: 1; transform: rotate(0); }
+}
+
+@media (max-width: 1023.98px) {
+  section#team { padding-bottom: 64px; }
+  section#team .du-team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .du-member:nth-child(even) { --drop: 70px; }
+}
+@media (max-width: 575.98px) {
+  section#team .du-team-grid { grid-template-columns: minmax(0, 1fr); }
+  .du-member, .du-member:nth-child(even) { --drop: 44px; padding-inline: 24px; }
+  .du-member::before { left: 0; right: 0; }
+  section#team .du-portrait-frame { height: 320px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  section#team .du-member-card { animation: none !important; }
+}
+
+/* ========================================================================
+   TABLET RESPONSIVE (<= 1023px)
+   ======================================================================== */
+@media (max-width: 1023.98px) {
+  .du-intro-split {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

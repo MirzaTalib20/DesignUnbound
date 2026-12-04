@@ -1,0 +1,482 @@
+/* ========================================================================
+   SECTION 1: ABOUT US — ASYMMETRIC EDITORIAL SPLIT-SCREEN
+   ======================================================================== */
+.du-about {
+  position: relative;
+  width: 100%;
+  background: var(--du-white);
+}
+
+.du-about-stage {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100lvh;
+  background: var(--du-white);
+  display: flex;
+  align-items: center;
+  padding: clamp(92px, 11vh, 124px) clamp(24px, 5.5vw, 88px) clamp(48px, 6vh, 80px);
+  overflow: hidden;
+}
+
+.du-about-stage::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 52.5%;
+  width: 1px;
+  background: rgba(49, 12, 27, 0.06);
+  pointer-events: none;
+}
+
+.du-about-grid {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) 52px minmax(0, 0.94fr);
+  gap: clamp(20px, 3vw, 44px);
+  align-items: center;
+}
+
+/* Left: Asymmetric Architectural Frame + Geometric Accents */
+.du-about-visual {
+  position: relative;
+  padding: 28px 32px 36px 26px;
+}
+
+.du-geo-powder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 58%;
+  height: 64%;
+  background: var(--du-powder);
+  opacity: 0.42;
+  z-index: 1;
+  transform-origin: top left;
+  will-change: transform, opacity;
+}
+
+.du-geo-red-bar {
+  position: absolute;
+  right: 12px;
+  top: 14%;
+  width: 5px;
+  height: 38%;
+  background: var(--du-red);
+  z-index: 4;
+  transform-origin: top center;
+  will-change: transform, opacity;
+}
+
+.du-geo-red-square {
+  position: absolute;
+  left: 10px;
+  bottom: 18px;
+  width: 34px;
+  height: 34px;
+  background: var(--du-red);
+  z-index: 4;
+  will-change: transform, opacity;
+}
+
+.du-geo-coral-frame {
+  position: absolute;
+  right: 0;
+  bottom: 6px;
+  width: 44%;
+  height: 34%;
+  border-right: 1.5px solid var(--du-coral);
+  border-bottom: 1.5px solid var(--du-coral);
+  z-index: 1;
+  pointer-events: none;
+  transform-origin: bottom right;
+  will-change: transform, opacity;
+}
+
+.du-photo-frame {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: 72vh;
+  will-change: transform;
+}
+
+.du-photo-mask {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: rgba(143, 170, 203, 0.2);
+  box-shadow: 0 28px 60px -28px rgba(49, 12, 27, 0.24);
+  will-change: clip-path;
+}
+
+.du-photo-img {
+  position: absolute;
+  left: 0;
+  top: -10%;
+  width: 100%;
+  height: 120%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  will-change: transform;
+}
+
+.du-photo-caption {
+  position: relative;
+  z-index: 3;
+  margin-top: 14px;
+  padding-left: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(49, 12, 27, 0.56);
+}
+
+.du-photo-caption strong {
+  font-weight: 500;
+  color: var(--du-burgundy);
+}
+
+/* Center Spine: Vertical WHO WE ARE Label */
+.du-vertical-spine {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  align-self: stretch;
+  padding: 24px 0;
+}
+
+.du-spine-line {
+  width: 1px;
+  height: 72px;
+  background: var(--du-coral);
+  transform-origin: top center;
+  will-change: transform, opacity;
+}
+
+.du-vertical-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--du-red);
+  white-space: nowrap;
+  user-select: none;
+  will-change: transform, opacity;
+}
+
+.du-spine-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--du-powder);
+  display: block;
+  will-change: transform, opacity;
+}
+
+/* Right: Editorial Text Composition */
+.du-about-content {
+  position: relative;
+  padding: 12px 0 12px clamp(4px, 1.2vw, 20px);
+  max-width: 560px;
+}
+
+.du-about-index {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--du-coral);
+  margin-bottom: 22px;
+}
+
+.du-about-index::before {
+  content: '';
+  width: 28px;
+  height: 1.5px;
+  background: var(--du-powder);
+  display: block;
+}
+
+.du-about-heading {
+  margin: 0 0 28px;
+  font-family: var(--font-editorial);
+  font-weight: 500;
+  font-size: clamp(30.2px, 3.57vw, 53.8px);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  color: var(--du-burgundy);
+}
+
+.du-about-heading em {
+  font-style: italic;
+  color: var(--du-red);
+  font-weight: 400;
+}
+
+.du-copy-rule {
+  width: 64px;
+  height: 1.5px;
+  background: var(--du-red);
+  margin-bottom: 24px;
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.du-about-paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 34px;
+}
+
+.du-about-paragraphs p {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(14.5px, 1.06vw, 16px);
+  line-height: 1.7;
+  color: var(--du-ink-soft);
+}
+
+.du-about-paragraphs p:first-child {
+  color: var(--du-burgundy);
+  font-weight: 500;
+}
+
+.du-cta-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 16px;
+  will-change: transform, opacity;
+}
+
+.du-about-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 28px;
+  border: 1px solid var(--du-burgundy);
+  background: transparent;
+  color: var(--du-burgundy);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  overflow: hidden;
+  transition: color 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+}
+
+.du-about-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--du-burgundy);
+  transform: translate3d(-101%, 0, 0);
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+}
+
+.du-about-cta span {
+  position: relative;
+  z-index: 1;
+}
+
+.du-about-cta .du-cta-arrow {
+  display: inline-block;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.du-about-cta:hover {
+  color: var(--du-white);
+  border-color: var(--du-burgundy);
+}
+
+.du-about-cta:hover::before {
+  transform: translate3d(0, 0, 0);
+}
+
+.du-about-cta:hover .du-cta-arrow {
+  transform: translateX(6px);
+}
+
+.du-studio-coords {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: rgba(49, 12, 27, 0.48);
+}
+
+/* ========================================================================
+   BRAND PASS — same language as the Goals and Impact sections
+   Palette: bg #FBF3F3 · text #2E3335 · terracotta #B84D4C · maroon #401020 · blue #E4ECF5 · peach #F8E5DA
+   The photo sits in an arched opening, the studio's own motif.
+   ======================================================================== */
+section#duAbout {
+  --ab-bg: #FBF3F3;
+  --ab-text: #2E3335;
+  --ab-terra: #B84D4C;
+  --ab-maroon: #401020;
+  background: var(--ab-bg);
+  color: var(--ab-text);
+}
+section#duAbout .du-about-stage { background: var(--ab-bg); }
+
+.du-about-grid { align-items: center; gap: clamp(32px, 6vw, 96px); }
+.du-about-visual { padding: 0; }
+.du-about-content { padding: 0; max-width: 560px; }
+/* the "About Us" label above the heading was a duplicate. Kept in the DOM because about-services.js animates it by id. */
+.du-about-index { display: none !important; }
+
+/* ---- photo: arched top ---- */
+.du-photo-frame { width: min(100%, 520px); max-height: min(72vh, 660px); margin-inline: auto; }
+.du-photo-mask {
+  transform: translateZ(0);
+  border-radius: 260px 260px 24px 24px;   /* half the 520px frame = a true arch; scales down on small screens */
+  box-shadow: none;   /* the reveal animation clips this box, so a shadow would only show as corner smudges */
+}
+.du-about-since {
+  position: absolute;
+  right: -28px;
+  bottom: 32px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+  padding: 18px 26px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, #CC5A42 0%, #B84D4C 100%);
+  color: #fff;
+  box-shadow: 0 18px 36px -18px rgba(64, 16, 32, 0.5);
+}
+.du-about-since strong { font-size: 34px; line-height: 1; letter-spacing: -0.02em; }
+.du-about-since span { padding-left: 16px; border-left: 1.5px solid rgba(255, 255, 255, 0.5); font-size: 13px; line-height: 1.45; }
+
+/* ---- heading + text ---- */
+section#duAbout .du-about-heading {
+  margin: 0 0 clamp(20px, 3.2vh, 32px);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(36px, 3.9vw, 58px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ab-maroon);
+}
+section#duAbout .du-about-heading em { font-style: italic; font-weight: 700; color: var(--ab-terra); }
+
+section#duAbout .du-about-paragraphs {
+  margin-bottom: clamp(22px, 3.4vh, 34px);
+  padding-left: clamp(18px, 2vw, 28px);
+  border-left: 2px solid var(--ab-terra);
+}
+section#duAbout .du-about-paragraphs p {
+  max-width: 48ch;
+  font-size: clamp(15px, 1.25vw, 18px);
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--ab-text);
+  text-wrap: pretty;
+}
+
+/* ---- material tiles ---- */
+.du-cta-wrap { display: flex; flex-direction: column; align-items: flex-start; gap: clamp(24px, 3.6vh, 36px); }
+.du-about-materials {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.du-mat {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  min-height: 100px;
+  padding: 18px 10px 12px;
+  border-radius: 48px 48px 14px 14px;   /* small arches, echoing the photo */
+  text-align: center;
+}
+.du-mat b { font-size: 17px; line-height: 1.2; }
+.du-mat span { font-size: 11px; line-height: 1.3; }
+.du-mat--cseb  { background: #E4ECF5; color: var(--ab-text); }
+.du-mat--lime  { background: #F8E5DA; color: var(--ab-text); }
+.du-mat--brick { background: var(--ab-terra); color: #fff; }
+.du-mat--stone { background: var(--ab-maroon); color: #fff; }
+
+/* ---- button: matches the navbar's pill with an arrow chip ---- */
+.du-about-cta {
+  gap: 16px;
+  min-height: 54px;
+  padding: 5px 6px 5px 26px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--du-red);
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.du-about-cta::before { background: var(--du-burgundy); }
+.du-about-cta .du-cta-arrow {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--du-burgundy);
+  font-size: 18px;
+}
+.du-about-cta:hover { color: #fff; }
+.du-about-cta:hover .du-cta-arrow { transform: rotate(-45deg); }
+.du-about-cta:focus-visible { outline: 2px solid var(--du-red); outline-offset: 4px; }
+
+@media (min-width: 900px) and (max-width: 1099.98px) { .du-mat span { display: none; } }
+@media (max-width: 899.98px) {
+  section#duAbout .du-about-heading { font-size: clamp(34px, 10vw, 46px); }
+  .du-about-since { right: -6px; bottom: 18px; padding: 14px 18px; gap: 12px; }
+  .du-about-since strong { font-size: 26px; }
+  .du-about-since span { padding-left: 12px; font-size: 12px; }
+}
+@media (max-width: 479.98px) {
+  .du-about-materials { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .du-about-cta, .du-about-cta::before, .du-about-cta .du-cta-arrow { transition: none; }
+}
+
+/* Clean Architectural Breathing Divider Between About & Services */
+.du-section-divider {
+  width: 100%;
+  height: 1px;
+  background: var(--du-hairline);
+}

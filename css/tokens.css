@@ -1,0 +1,279 @@
+/* ==========================================================================
+   DESIGN SYSTEM — one set of tokens and shared component rules for every page.
+   Loaded after the section/page stylesheets and before refine.css, so it normalises
+   containers, section rhythm, buttons, cards, forms, header and footer without
+   touching the animation-driven rules in the page files.
+
+   Breakpoints (media queries cannot read variables, so these are literal everywhere):
+     mobile 0-575 · tablet 576-767 · small desktop 768-991 · desktop 992-1199 · large 1200+
+   ========================================================================== */
+
+:root {
+  /* ---- container ---- */
+  --container-w: 1200px;
+  --gutter-x: 20px;                    /* mobile */
+  --gutter: var(--gutter-x);           /* alias used by the sub-page stylesheets */
+  --container-max: calc(var(--container-w) + 2 * var(--gutter-x)); /* box incl. gutters: content stays 1200px */
+
+  /* ---- spacing ---- */
+  --section-py: 56px;
+  --section-head-gap: 24px;
+  --section-gap: 20px;
+  --space-el: 16px;
+  --grid-gap: 16px;
+
+  /* ---- cards ---- */
+  --card-pad: 20px;
+  --card-radius: 12px;
+  --card-border: 1px solid var(--du-hairline);
+
+  /* ---- radius scale ---- */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* ---- shadows ---- */
+  --shadow-sm: 0 1px 2px rgba(49, 12, 27, 0.08);
+  --shadow-md: 0 8px 24px rgba(49, 12, 27, 0.08);
+  --shadow-lg: 0 24px 56px rgba(49, 12, 27, 0.16);
+
+  /* ---- buttons ---- */
+  --btn-h: 48px;
+  --btn-min-h: 44px;
+  --btn-px: 24px;
+  --btn-radius: var(--radius-sm);
+  --btn-gap: 8px;
+
+  /* ---- forms ---- */
+  --input-h: 52px;
+  --textarea-min-h: 120px;
+  --input-px: 16px;
+  --field-gap: 20px;
+
+  /* ---- header ---- */
+  --nb-h: 68px;
+  --nav-h: var(--nb-h);
+
+  /* ---- footer ---- */
+  --footer-col-gap: 32px;
+
+  /* ---- motion ---- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-base: 300ms;
+  --t-hover: 300ms;
+  --t-reveal: 750ms;
+}
+
+@media (min-width: 576px) {
+  :root {
+    --gutter-x: 28px;
+    --section-py: 72px;
+    --section-head-gap: 32px;
+    --section-gap: 24px;
+    --space-el: 20px;
+    --grid-gap: 20px;
+    --card-pad: 24px;
+    --card-radius: 14px;
+  }
+}
+
+@media (min-width: 992px) {
+  :root {
+    --gutter-x: 40px;
+    --section-py: 96px;
+    --section-head-gap: 40px;
+    --section-gap: 32px;
+    --space-el: 24px;
+    --grid-gap: 24px;
+    --card-pad: 28px;
+    --card-radius: 16px;
+    --nb-h: 80px;
+  }
+}
+
+/* ==========================================================================
+   1. GLOBAL CONTAINER — 1200px, same left/right edges on every section
+   ========================================================================== */
+
+/* sub-pages: .du-container already reads --container-max and --gutter */
+.du-container { max-width: var(--container-w); padding-inline: var(--gutter-x); }
+
+/* home + about: inner wrappers had their own 1380/1400px caps */
+.du-about-grid, .du-closing-inner, .du-goals-inner, .du-impact-inner, .du-metrics-inner, .du-speciality-inner, .du-streams-inner, .du-why-grid {
+  max-width: var(--container-w);
+}
+
+/* the sections that wrap them take the shared gutter, so the 1200px column lines up with the nav and footer */
+.du-about, .du-closing, .du-goals, .du-impact, .du-metrics, .du-speciality, .du-streams, .du-why {
+  padding-inline: var(--gutter-x);
+}
+
+/* ==========================================================================
+   2. SECTION RHYTHM — 96 / 72 / 56 vertical padding
+   (only plain content sections; pinned/scroll-driven stages keep their own heights)
+   ========================================================================== */
+.du-closing, .du-impact, .du-metrics, .du-speciality, .du-streams {
+  padding-block: var(--section-py);
+}
+
+/* ==========================================================================
+   3. BUTTONS — one size, one radius, one weight
+   ========================================================================== */
+.du-btn, .du-btn-outline, .du-btn--primary, .du-btn--dark, .du-btn--red, .du-btn--outline,
+.du-btn--outline-light, .du-filter-btn, .du-final-cta, .du-closing-cta {
+  min-height: var(--btn-min-h);
+  border-radius: var(--btn-radius);
+  font-weight: 600;
+  transition-duration: var(--t-hover);
+}
+.du-btn, .du-btn-outline, .du-btn--primary, .du-btn--dark, .du-btn--red, .du-btn--outline,
+.du-btn--outline-light {
+  height: var(--btn-h);
+  padding: 0 var(--btn-px);
+  gap: var(--btn-gap);
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+.du-btn:focus-visible, .du-btn-outline:focus-visible, .du-filter-btn:focus-visible {
+  outline: 2px solid var(--du-red);
+  outline-offset: 3px;
+}
+.du-btn:disabled, .du-btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+
+/* ==========================================================================
+   4. CARDS — shared radius, border, padding, hover
+   ========================================================================== */
+.du-form-card, .du-detail-spec-card, .du-debri-card {
+  border-radius: var(--card-radius);
+  border: var(--card-border);
+  padding: var(--card-pad);
+  box-shadow: none;
+  transition: box-shadow var(--t-hover) var(--ease), border-color var(--t-hover) var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .du-debri-card:hover, .du-detail-spec-card:hover { box-shadow: var(--shadow-md); }
+}
+
+/* Home Services strip (horizontal, scroll-pinned). Five separate cards with the shared gap, radius, border and padding.
+   On desktop and tablet (pinned) the width comes from the viewport so all five sit on screen together when the strip
+   reaches its end; the 96px is 48px of breathing room each side (the scroll script leaves 48px on the right). The pin only lets go of
+   the section after the strip has reached that end. Card height (min-height) is the original. Under 900px it is the
+   swipe layout from about-services-responsive.css. */
+.du-cards { gap: var(--grid-gap); border-left: 0; }
+.du-card {
+  border: 1px solid var(--du-line-dark);
+  border-radius: var(--card-radius);
+  padding: var(--card-pad);
+  overflow: hidden;
+}
+.du-card-head { padding-bottom: var(--space-el); margin-bottom: var(--space-el); }
+@media (min-width: 900px) {
+  .du-card { width: clamp(200px, calc((100vw - 96px - 4 * var(--grid-gap)) / 5), 300px); }
+  .du-card-title { font-size: clamp(17px, 1.5vw, 21px); }
+}
+
+/* images inside cards are cropped, never stretched */
+.du-card img, .du-debri-card img, .du-proj-card img, .du-detail-spec-card img { object-fit: cover; }
+
+/* ==========================================================================
+   5. IMAGE RATIOS — 4:3 for project and card photography
+   ========================================================================== */
+.du-proj-card img { aspect-ratio: 4 / 3; width: 100%; height: 100%; }
+
+/* ==========================================================================
+   8. FORMS — 52px fields, 120px textarea, 16px type
+   ========================================================================== */
+.du-input, .du-select { min-height: var(--input-h); font-size: 16px; padding-inline: 2px; }
+.du-textarea { min-height: var(--textarea-min-h); font-size: 16px; }
+.du-form-card form, .du-form-grid { row-gap: var(--field-gap); }
+.du-input:focus-visible, .du-select:focus-visible, .du-textarea:focus-visible { outline: none; } /* focus is shown by the field's animated underline */
+
+/* ==========================================================================
+   9. TWO-COLUMN LAYOUTS — stack under 768px, never overflow
+   ========================================================================== */
+@media (max-width: 767.98px) {
+  .du-about-grid, .du-why-grid { grid-template-columns: minmax(0, 1fr); }
+}
+img, svg, video { max-width: 100%; }
+
+/* ==========================================================================
+   10. MOTION — 300ms transitions, reveals off for reduced-motion users
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   11. TYPE SCALE — one set of sizes for every page
+       Desktop (>=992) / tablet (768-991) / mobile (<768).
+       H1 56/44/36 · H2 42/36/30 · H3 28/26/24 · H4 22/20/20 · body 16/16/15 · small 14/14/13
+   ========================================================================== */
+:root {
+  --fs-h1: 36px; --fs-h2: 30px; --fs-h3: 24px; --fs-h4: 20px; --fs-body: 15px; --fs-small: 13px;
+  --lh-h1: 1.1; --lh-h2: 1.15; --lh-h3: 1.25; --lh-h4: 1.3; --lh-body: 1.6;
+  --fw-heading: 600;
+  --measure: 68ch; /* readable paragraph width */
+}
+@media (min-width: 768px) {
+  :root { --fs-h1: 44px; --fs-h2: 36px; --fs-h3: 26px; --fs-h4: 20px; --fs-body: 16px; --fs-small: 14px; }
+}
+@media (min-width: 992px) {
+  :root { --fs-h1: 56px; --fs-h2: 42px; --fs-h3: 28px; --fs-h4: 22px; }
+}
+
+body { font-size: var(--fs-body); }
+
+/* H1 — the single page title (hero) */
+body :is(.du-hero-title, .du-intro-heading, .du-srv-hero-title, .du-mat-hero-title, .du-hero-display, .du-detail-title) {
+  font-size: var(--fs-h1); line-height: var(--lh-h1); font-weight: var(--fw-heading); letter-spacing: -0.015em;
+}
+body .du-hero-display .du-disp-row { font-size: inherit; line-height: inherit; }
+
+/* H2 — section headings */
+body :is(.du-about-heading, .du-lead-headline, .du-spec-heading, .du-spec-heading-xl, .du-impact-heading, .du-metrics-heading,
+  .du-streams-heading, .du-goals-heading, .du-why-heading, .du-closing-heading, .du-phil-heading, .du-team-heading,
+  .du-section-title, .du-exec-heading, .du-collab-heading, .du-training-heading, .du-cta-heading, .du-featured-heading,
+  .du-explore-title, .du-info-heading, .du-form-heading, .du-map-heading) {
+  font-size: var(--fs-h2); line-height: var(--lh-h2); font-weight: var(--fw-heading); letter-spacing: -0.01em;
+}
+
+/* H3 — block / panel titles */
+body :is(.du-disc-name, .du-exec-step-title, .du-featured-slide-title, .du-indicator-title, .du-map-studio-name,
+  .du-pillar-title, .du-train-title, .du-zone-title, .du-row-title-mask, .du-state-heading) {
+  font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: var(--fw-heading); letter-spacing: 0;
+}
+
+/* H4 — card titles */
+body :is(.du-card-title, .du-member-name, .du-proj-title, .du-p-title, .du-specimen-name, .du-benefit-title) {
+  font-size: var(--fs-h4); line-height: var(--lh-h4); font-weight: var(--fw-heading); letter-spacing: 0;
+}
+@media (min-width: 900px) { body .du-card-title { font-size: var(--fs-h4); } }
+
+/* ==========================================================================
+   12. CONTAINER EDGE — content (1200px) starts at the same x as the nav logo and footer
+   ========================================================================== */
+.du-container {
+  max-width: calc(var(--container-w) + 2 * var(--gutter-x));
+}
+
+/* About: inner wrappers sit inside a section that already has the gutter, so they take the content width */
+.du-intro-inner, .du-philosophy-inner, .du-team-inner { max-width: var(--container-w); }
+
+/* Home hero copy shares the container's left edge */
+@media (min-width: 1024px) {
+  .du-hero-copy { left: max(var(--gutter-x), calc((100vw - var(--container-w)) / 2)); }
+}
+@media (max-width: 1023.98px) {
+  .du-hero-copy { padding-inline: var(--gutter-x); }
+}
+
+/* Services strip: no trailing padding on the right, so the last card stops exactly at the scroll script's end position */
+@media (min-width: 900px) { .du-strip { padding-right: 0; } }

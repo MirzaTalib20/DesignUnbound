@@ -1,0 +1,1130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design Unbound — Home</title>
+  <meta name="description" content="Design Unbound is a Mumbai-based sustainable and climate-responsive architecture studio.">
+
+  <link rel="icon" type="image/png" href="assets/logo/du-mark-64.png">
+  <link rel="apple-touch-icon" href="assets/logo/du-mark-192.png">
+  <link rel="preload" href="assets/fonts/CenturyGothicPaneuropeanRegular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="css/services.css">
+  <link rel="stylesheet" href="css/closing.css">
+  <link rel="stylesheet" href="css/about-services-responsive.css">
+  <link rel="stylesheet" href="css/speciality.css">
+  <link rel="stylesheet" href="css/impact.css">
+  <link rel="stylesheet" href="css/metrics.css">
+  <link rel="stylesheet" href="css/streams.css">
+  <link rel="stylesheet" href="css/goals.css">
+  <link rel="stylesheet" href="css/why.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/social.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/refine.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/fit-screen.css">
+</head>
+<body class="has-hero">
+
+  <!-- Minimal Fixed Navigation -->
+  <a class="nb-skip" href="#main">Skip to content</a>
+  <header class="nb" id="duNav" aria-label="Primary navigation">
+    <div class="nb-inner">
+      <a class="nb-brand" href="#top" aria-label="Design Unbound — Home">
+        <img class="nb-mark" src="assets/logo/du-mark.png" alt="" width="30" height="30" decoding="async">
+        <span class="nb-brand-name">Design Unbound</span>
+      </a>
+
+      <nav class="nb-links" aria-label="Primary">
+        <span class="nb-pill" aria-hidden="true"></span>
+        <a class="nb-link" data-nb="home" href="#top" aria-current="page">Home</a>
+        <a class="nb-link" data-nb="about" href="about.html">About</a>
+        <a class="nb-link" data-nb="services" href="services.html">Services</a>
+        <a class="nb-link" data-nb="projects" href="projects.html">Projects</a>
+        <a class="nb-link" data-nb="contact" href="contact.html">Contact</a>
+      </nav>
+
+      <a class="nb-cta" data-nb="contact" href="contact.html">Start a Project <span aria-hidden="true">↗</span></a>
+
+      <button class="nb-toggle" id="nbToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nbPanel"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="nb-panel" id="nbPanel" aria-hidden="true">
+    <nav aria-label="Mobile">
+      <ul class="nb-plinks">
+        <li><a class="nb-plink" data-nb="home" href="#top">Home</a></li>
+        <li><a class="nb-plink" data-nb="about" href="about.html">About</a></li>
+        <li><a class="nb-plink" data-nb="services" href="services.html">Services</a></li>
+        <li><a class="nb-plink" data-nb="projects" href="projects.html">Projects</a></li>
+        <li><a class="nb-plink" data-nb="speciality" href="speciality.html">Speciality</a></li>
+      </ul>
+    </nav>
+    <div class="nb-pfoot">
+      <a class="nb-pcta" href="contact.html">Contact us</a>
+      <p class="nb-pnote">Mumbai · Sustainable Architecture</p>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- ====================================================================
+         HERO — CLIMATE-RESPONSIVE DESIGNS: THE VILLA BUILDS AS YOU SCROLL
+         ==================================================================== -->
+    <section class="du-hero" id="duHero" aria-labelledby="duHeroTitle">
+      <div class="du-hero-stage">
+        <div class="paper-backdrop" aria-hidden="true"></div>
+        <div id="sky-wash" aria-hidden="true"></div>
+        <div id="sun-orb" aria-hidden="true"></div>
+        <div id="sky-clouds" aria-hidden="true">
+          <span class="cloud" style="--w:46vw; --o:.9;  --d:230s; --delay:-40s;  --x:8vw;  top:9%"></span>
+          <span class="cloud cloud--b" style="--w:34vw; --o:.75; --d:300s; --delay:-180s; --x:52vw; top:22%"></span>
+          <span class="cloud" style="--w:28vw; --o:.8;  --d:380s; --delay:-90s;  --x:70vw; top:6%"></span>
+          <span class="cloud cloud--b" style="--w:40vw; --o:.6;  --d:260s; --delay:-210s; --x:30vw; top:31%"></span>
+        </div>
+
+        <div id="webgl-container" aria-hidden="true"></div>
+        <div class="du-hero-floor" aria-hidden="true"></div>
+
+        <button class="du-hero-3d" id="du3dBtn" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2l-8 4.6-8-4.6V7.4z"/><path d="M4 7.4l8 4.6 8-4.6M12 12v9.2"/></svg>
+          <span id="du3dLabel">Explore in 3D</span>
+        </button>
+        <p class="du-hero-3d-hint" id="du3dHint" aria-hidden="true">Drag to rotate &middot; Scroll to zoom &middot; Esc to exit</p>
+
+        <a class="du-hero-scroll" href="#duAbout" data-scroll-target="about">
+          <span class="du-hero-scroll-ring" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
+          <span class="du-hero-scroll-text">Scroll to Explore</span>
+        </a>
+
+        <div class="du-hero-loader" id="duHeroLoader" aria-hidden="true">
+          <img src="assets/logo/du-mark.png" alt="" width="72" height="72">
+        </div>
+
+        <div class="du-hero-copy" id="duHeroCopy">
+          <h1 class="du-hero-title" id="duHeroTitle" data-hero-in>Climate-Responsive Designs Using <em>Sustainable Materials.</em></h1>
+          <p class="du-hero-disciplines" data-hero-in>
+            <span class="disc-word is-active">Architecture</span><span class="disc-sep" aria-hidden="true">|</span><span class="disc-word">Interiors</span><span class="disc-sep" aria-hidden="true">|</span><span class="disc-word">Master Planning</span><span class="disc-sep" aria-hidden="true">|</span><span class="disc-word">Landscape</span>
+          </p>
+          <div class="du-hero-ctas" data-hero-in>
+            <a href="projects.html" class="du-hero-btn du-hero-btn--primary"><span>Explore Our Work</span><span aria-hidden="true">→</span></a>
+            <a href="contact.html" class="du-hero-btn du-hero-btn--ghost"><span>Start a Project</span><span aria-hidden="true">→</span></a>
+          </div>
+          <div class="du-hero-cue" aria-hidden="true" data-hero-in><span class="du-hero-cue-line"></span>Scroll to build the villa</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 1: ABOUT US — ASYMMETRIC EDITORIAL SPLIT-SCREEN
+         ==================================================================== -->
+    <section class="du-about" id="duAbout" aria-labelledby="duAboutHeading">
+      <div class="du-about-stage" id="duAboutStage">
+        <div class="du-about-grid">
+
+          <!-- Left: Architectural Photograph inside Asymmetric Frame -->
+          <div class="du-about-visual" id="duAboutVisual">
+            <div class="du-geo-powder" id="geoPowder" aria-hidden="true"></div>
+            <div class="du-geo-coral-frame" id="geoCoralFrame" aria-hidden="true"></div>
+            <div class="du-geo-red-bar" id="geoRedBar" aria-hidden="true"></div>
+            <div class="du-geo-red-square" id="geoRedSquare" aria-hidden="true"></div>
+
+            <div class="du-photo-frame" id="photoFrame">
+              <div class="du-photo-mask" id="photoMask">
+                <img
+                  id="photoImg"
+                  class="du-photo-img"
+                  src="https://images.unsplash.com/photo-1774516534268-2a0782d063b5?auto=format&fit=crop&w=1400&q=85"
+                  alt="Contemporary sustainable timber and concrete architecture bathed in natural daylight"
+                  decoding="async"
+                >
+              </div>
+              <p class="du-about-since"><strong>2021</strong><span>Founded by<br>Sagar Kudtarkar</span></p>
+            </div>
+
+            <div class="du-photo-caption" id="photoCaption">
+              <span><strong>FIG. 01</strong> — MATERIAL HONESTY</span>
+              <span>TIMBER · STONE · DAYLIGHT</span>
+            </div>
+          </div>
+
+          <!-- Center Spine: Vertical Label -->
+          <div class="du-vertical-spine">
+            <span class="du-spine-line" id="spineLine" aria-hidden="true"></span>
+            <span class="du-vertical-label" id="verticalLabel">WHO WE ARE</span>
+            <span class="du-spine-dot" id="spineDot" aria-hidden="true"></span>
+          </div>
+
+          <!-- Right: Editorial Text Composition -->
+          <div class="du-about-content">
+            <span class="du-about-index" id="aboutIndex">About Us</span>
+
+            <h2 class="du-about-heading" id="duAboutHeading">
+              About <em>Us</em>
+            </h2>
+            <div class="du-copy-rule" id="copyRule" aria-hidden="true"></div>
+
+            <div class="du-about-paragraphs" id="aboutParagraphs">
+              <p>
+                Design Unbound is a Mumbai-based architecture studio focused on sustainable and climate-responsive architecture.
+              </p>
+              <p>
+                Our work combines natural materials, vernacular wisdom, and modern functionality to create spaces that are environmentally responsible, aesthetically timeless, and deeply human.
+              </p>
+            </div>
+
+            <div class="du-cta-wrap" id="ctaWrap">
+              <a href="#duServices" class="du-about-cta" data-scroll-target="services">
+                <span>Discover our approach</span>
+                <span class="du-cta-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <div class="du-section-divider" aria-hidden="true"></div>
+
+    <!-- ====================================================================
+         SECTION 2: SCROLL-DRIVEN HORIZONTAL SERVICES SECTION
+         ==================================================================== -->
+    <section class="du-services" id="duServices" aria-labelledby="duServicesHeading">
+      <div class="du-services-stage" id="duServicesStage">
+
+        <div class="du-stage-header">
+          <span class="du-stage-label">Design Unbound · Services</span>
+          <span class="du-stage-editorial">Five integrated architectural practices</span>
+        </div>
+
+        <!-- Layer 1: Oversized Background Typography -->
+        <div class="du-bg-layer" aria-hidden="true">
+          <p class="du-bg-wordmark" id="duBgWordmark">OUR SERVICES</p>
+        </div>
+
+        <!-- Layer 2: Rising Deep Burgundy Bottom Band (~55%) -->
+        <div class="du-band" id="duBand">
+          <div class="du-band-rule" aria-hidden="true"></div>
+
+          <!-- Layer 3: Horizontal Services Content Strip -->
+          <div class="du-strip-viewport">
+            <!-- Lead Block (fixed in place; only the cards move) -->
+            <header class="du-lead">
+              <span class="du-lead-editorial">Our Services</span>
+              <h2 class="du-lead-headline" id="duServicesHeading">
+                <span>Designing</span>
+                <span>Better Spaces,</span>
+                <span class="is-red">Responsibly.</span>
+              </h2>
+              <p class="du-lead-copy" id="duLeadCopy">
+                From climate-responsive architecture to natural interiors, we bring sustainable thinking and practical expertise to every project.
+              </p>
+              <a class="du-services-more" href="services.html">
+                <span>View all services</span>
+                <span class="du-services-more-arrow" aria-hidden="true">→</span>
+              </a>
+            </header>
+
+            <div class="du-cards-clip" id="duCardsClip">
+            <div class="du-strip" id="duStrip">
+
+
+              <div class="du-mobile-hint" aria-hidden="true">
+                <span>Swipe disciplines</span>
+                <span>→</span>
+              </div>
+
+              <!-- Five Architectural Service Cards -->
+              <div class="du-cards" id="duCards">
+
+                <!-- 01 -->
+                <article class="du-card du-card--white">
+                  <div class="du-card-head">
+                    <svg class="du-card-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                      <path d="M4 28H32"/>
+                      <path d="M7 28V15L19 9L29 15V28"/>
+                      <path d="M4 16.5L19 9L32 16.5"/>
+                      <path d="M15 28V20H21V28"/>
+                      <circle cx="28" cy="7" r="2.2"/>
+                    </svg>
+                  </div>
+                  <div class="du-card-body">
+                    <h3 class="du-card-title">Sustainable Architecture Design</h3>
+                    <p class="du-card-desc">Climate-responsive spaces that balance sustainability, functionality and timeless design.</p>
+                  </div>
+                  <div class="du-card-foot">
+                    <span class="du-card-foot-label">Architecture</span>
+                    <svg class="du-card-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                      <path d="M3 10h13M11 5l5 5-5 5"/>
+                    </svg>
+                  </div>
+                </article>
+
+                <!-- 02 -->
+                <article class="du-card du-card--powder">
+                  <div class="du-card-head">
+                    <svg class="du-card-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                      <rect x="6" y="6" width="24" height="24"/>
+                      <path d="M14 6V30"/>
+                      <path d="M18 11V25M22 11V25M26 11V25"/>
+                      <path d="M6 21H14"/>
+                    </svg>
+                  </div>
+                  <div class="du-card-body">
+                    <h3 class="du-card-title">Interior Design Using Natural Materials</h3>
+                    <p class="du-card-desc">Thoughtfully designed interiors using natural textures, materials and light.</p>
+                  </div>
+                  <div class="du-card-foot">
+                    <span class="du-card-foot-label">Natural Interiors</span>
+                    <svg class="du-card-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                      <path d="M3 10h13M11 5l5 5-5 5"/>
+                    </svg>
+                  </div>
+                </article>
+
+                <!-- 03 -->
+                <article class="du-card du-card--white">
+                  <div class="du-card-head">
+                    <svg class="du-card-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                      <path d="M7 29H29"/>
+                      <path d="M10 29V11H26V29"/>
+                      <path d="M10 17H26M10 23H26"/>
+                      <path d="M18 11V17M14 17V23M22 17V23M18 23V29"/>
+                      <path d="M18 5V11"/>
+                    </svg>
+                  </div>
+                  <div class="du-card-body">
+                    <h3 class="du-card-title">On-Site Construction Guidance</h3>
+                    <p class="du-card-desc">Practical on-site expertise to bring design intent into every construction detail.</p>
+                  </div>
+                  <div class="du-card-foot">
+                    <span class="du-card-foot-label">Execution &amp; Detail</span>
+                    <svg class="du-card-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                      <path d="M3 10h13M11 5l5 5-5 5"/>
+                    </svg>
+                  </div>
+                </article>
+
+                <!-- 04 -->
+                <article class="du-card du-card--powder">
+                  <div class="du-card-head">
+                    <svg class="du-card-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                      <circle cx="18" cy="18" r="11"/>
+                      <circle cx="18" cy="18" r="3"/>
+                      <path d="M18 4V9M18 27V32M4 18H9M27 18H32"/>
+                      <path d="M18 15L24 11"/>
+                    </svg>
+                  </div>
+                  <div class="du-card-body">
+                    <h3 class="du-card-title">Sustainable Design Consultation</h3>
+                    <p class="du-card-desc">Expert guidance to make informed, environmentally responsible design decisions.</p>
+                  </div>
+                  <div class="du-card-foot">
+                    <span class="du-card-foot-label">Advisory</span>
+                    <svg class="du-card-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                      <path d="M3 10h13M11 5l5 5-5 5"/>
+                    </svg>
+                  </div>
+                </article>
+
+                <!-- 05 -->
+                <article class="du-card du-card--white">
+                  <div class="du-card-head">
+                    <svg class="du-card-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                      <path d="M7 27L18 9L29 27"/>
+                      <path d="M12.5 18H23.5"/>
+                      <path d="M6 27H30"/>
+                      <path d="M18 5V9"/>
+                      <circle cx="18" cy="18" r="1.6"/>
+                    </svg>
+                  </div>
+                  <div class="du-card-body">
+                    <h3 class="du-card-title">Hands-on Training for Eco-Friendly Construction</h3>
+                    <p class="du-card-desc">Learn sustainable building techniques through practical, hands-on experience.</p>
+                  </div>
+                  <div class="du-card-foot">
+                    <span class="du-card-foot-label">Field Workshops</span>
+                    <svg class="du-card-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                      <path d="M3 10h13M11 5l5 5-5 5"/>
+                    </svg>
+                  </div>
+                </article>
+
+              </div>
+            </div>
+            </div>
+          </div>
+
+          <div class="du-band-progress" aria-hidden="true">
+            <div class="du-band-progress-fill" id="duProgressFill"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+  <!-- ======================================================================
+       SECTION 04 — OUR SPECIALITY: SIX DESIGN PRINCIPLES
+       ====================================================================== -->
+  <section class="du-speciality" id="duSpeciality" aria-labelledby="duSpecHeading">
+    <div class="du-speciality-inner">
+
+      <!-- Manifesto Introduction -->
+      <header class="du-spec-header" id="duSpecHeader">
+        <div>
+          <span class="du-spec-eyebrow">
+            <span class="du-spec-eyebrow-bar" id="duSpecEyebrowBar" aria-hidden="true"></span>
+            <span>Passive Design</span>
+          </span>
+
+          <h2 class="du-spec-heading" id="duSpecHeading">
+            <span class="du-heading-line">How do we achieve</span>
+            <span class="du-heading-line"><em>thermal comfort?</em></span>
+          </h2>
+        </div>
+
+        <div class="du-spec-header-right">
+          <div class="du-manifesto-blocks" aria-hidden="true">
+            <span class="du-manifesto-chip du-manifesto-chip--1"></span>
+            <span class="du-manifesto-chip du-manifesto-chip--2"></span>
+            <span class="du-manifesto-chip du-manifesto-chip--3"></span>
+            <span class="du-manifesto-chip du-manifesto-chip--4"></span>
+          </div>
+          <p class="du-spec-sub" id="duSpecSub">
+            We use passive strategies.
+          </p>
+        </div>
+
+        <div class="du-spec-header-rule" id="duSpecHeaderRule" aria-hidden="true"></div>
+      </header>
+
+      <!-- Asymmetric 3 × 2 Manifesto Grid -->
+      <ol class="du-principles-grid" id="duPrinciplesGrid">
+
+        <!-- 01 — Sun -->
+        <li class="du-principle du-p-01 du-surface--white" tabindex="0" role="button" aria-pressed="false">
+          <div class="du-p-bg-expand" aria-hidden="true"></div>
+          <div class="du-p-geo" data-clip-dir="right" aria-hidden="true"></div>
+
+          <div class="du-p-top">
+            <div class="du-p-num-wrap">
+              <span class="du-p-num">01</span>
+            </div>
+            <div class="du-p-icon-wrap" aria-hidden="true">
+              <svg class="du-p-icon" viewBox="0 0 120 120" fill="none" focusable="false"><circle class="t3 ln" cx="34" cy="34" r="10"/><path class="ln" d="M34 16V10M34 58V52M16 34H10M58 34H52M21 21L17 17M51 21L55 17"/><rect class="t1 ln" x="52" y="48" width="38" height="46"/><polygon class="t2 ln" points="90,48 104,40 104,86 90,94"/><path class="ln" d="M52 60H90M52 72H90M52 84H90"/><path class="ln" d="M10 94H112"/></svg>
+            </div>
+          </div>
+
+          <div class="du-p-bottom">
+            <div class="du-p-divider" aria-hidden="true"></div>
+            <span class="du-p-meta">Sun</span>
+            <div class="du-p-title-wrap">
+              <h3 class="du-p-title">SHADING &amp; ORIENTATION</h3>
+            </div>
+            <p class="du-p-desc">Reduce solar heat gain.</p>
+            <span class="du-p-desc-accent" aria-hidden="true"></span>
+            <span class="du-tap-hint" aria-hidden="true">Tap to highlight</span>
+          </div>
+        </li>
+
+        <!-- 02 — Airflow -->
+        <li class="du-principle du-p-02 du-surface--powder" tabindex="0" role="button" aria-pressed="false">
+          <div class="du-p-bg-expand" aria-hidden="true"></div>
+          <div class="du-p-geo" data-clip-dir="bottom" aria-hidden="true"></div>
+
+          <div class="du-p-top">
+            <div class="du-p-num-wrap">
+              <span class="du-p-num">02</span>
+            </div>
+            <div class="du-p-icon-wrap" aria-hidden="true">
+              <svg class="du-p-icon" viewBox="0 0 120 120" fill="none" focusable="false"><rect class="t1 ln" x="62" y="26" width="30" height="62"/><rect class="t3 ln" x="68" y="34" width="18" height="46"/><path class="ln" d="M10 42H48M10 58H56M10 74H48"/><path class="ln" d="M42 36L50 42L42 48M50 52L58 58L50 64M42 68L50 74L42 80"/><path class="ln" d="M98 40C108 34 112 28 106 22"/><path class="ln" d="M10 94H112"/></svg>
+            </div>
+          </div>
+
+          <div class="du-p-bottom">
+            <div class="du-p-divider" aria-hidden="true"></div>
+            <span class="du-p-meta">Airflow</span>
+            <div class="du-p-title-wrap">
+              <h3 class="du-p-title">NATURAL VENTILATION</h3>
+            </div>
+            <p class="du-p-desc">Cross ventilation, stack effect to flush out hot air.</p>
+            <span class="du-p-desc-accent" aria-hidden="true"></span>
+            <span class="du-tap-hint" aria-hidden="true">Tap to highlight</span>
+          </div>
+        </li>
+
+        <!-- 03 — Heat -->
+        <li class="du-principle du-p-03 du-surface--red" tabindex="0" role="button" aria-pressed="false">
+          <div class="du-p-bg-expand" aria-hidden="true"></div>
+          <div class="du-p-geo" data-clip-dir="left" aria-hidden="true"></div>
+
+          <div class="du-p-top">
+            <div class="du-p-num-wrap">
+              <span class="du-p-num">03</span>
+            </div>
+            <div class="du-p-icon-wrap" aria-hidden="true">
+              <svg class="du-p-icon" viewBox="0 0 120 120" fill="none" focusable="false"><rect class="t1 ln" x="22" y="24" width="30" height="14"/><rect class="t2 ln" x="52" y="24" width="30" height="14"/><rect class="t2 ln" x="22" y="38" width="15" height="14"/><rect class="t1 ln" x="37" y="38" width="30" height="14"/><rect class="t2 ln" x="67" y="38" width="15" height="14"/><rect class="t1 ln" x="22" y="52" width="30" height="14"/><rect class="t2 ln" x="52" y="52" width="30" height="14"/><rect class="t2 ln" x="22" y="66" width="15" height="14"/><rect class="t1 ln" x="37" y="66" width="30" height="14"/><rect class="t2 ln" x="67" y="66" width="15" height="14"/><rect class="t3 ln" x="94" y="22" width="8" height="52" rx="4"/><circle class="t3 ln" cx="98" cy="82" r="9"/></svg>
+            </div>
+          </div>
+
+          <div class="du-p-bottom">
+            <div class="du-p-divider" aria-hidden="true"></div>
+            <span class="du-p-meta">Heat</span>
+            <div class="du-p-title-wrap">
+              <h3 class="du-p-title">THERMAL MASS</h3>
+            </div>
+            <p class="du-p-desc">Stabilizes indoor temperatures.</p>
+            <span class="du-p-desc-accent" aria-hidden="true"></span>
+            <span class="du-tap-hint" aria-hidden="true">Tap to highlight</span>
+          </div>
+        </li>
+
+        <!-- 04 — Humidity -->
+        <li class="du-principle du-p-04 du-surface--coral" tabindex="0" role="button" aria-pressed="false">
+          <div class="du-p-bg-expand" aria-hidden="true"></div>
+          <div class="du-p-geo" data-clip-dir="left" aria-hidden="true"></div>
+
+          <div class="du-p-top">
+            <div class="du-p-num-wrap">
+              <span class="du-p-num">04</span>
+            </div>
+            <div class="du-p-icon-wrap" aria-hidden="true">
+              <svg class="du-p-icon" viewBox="0 0 120 120" fill="none" focusable="false"><polygon class="t1 ln" points="24,40 96,26 96,94 24,94"/><path class="ln" opacity=".4" d="M24 60H46M74 54H96M24 77H46M74 75H96"/><path class="t3 ln" d="M46 94V62A14 14 0 0 1 74 62V94Z"/><path class="ln" d="M60 50V94"/><path class="ln" d="M104 40C108 46 108 52 104 58M110 36C115 44 115 56 110 64"/></svg>
+            </div>
+          </div>
+
+          <div class="du-p-bottom">
+            <div class="du-p-divider" aria-hidden="true"></div>
+            <span class="du-p-meta">Humidity</span>
+            <div class="du-p-title-wrap">
+              <h3 class="du-p-title">BREATHABLE MATERIALS</h3>
+            </div>
+            <p class="du-p-desc">Lime plaster, mud walls help regulate humidity.</p>
+            <span class="du-p-desc-accent" aria-hidden="true"></span>
+            <span class="du-tap-hint" aria-hidden="true">Tap to highlight</span>
+          </div>
+        </li>
+
+        <!-- 05 — Roof -->
+        <li class="du-principle du-p-05 du-surface--white" tabindex="0" role="button" aria-pressed="false">
+          <div class="du-p-bg-expand" aria-hidden="true"></div>
+          <div class="du-p-geo" data-clip-dir="top" aria-hidden="true"></div>
+
+          <div class="du-p-top">
+            <div class="du-p-num-wrap">
+              <span class="du-p-num">05</span>
+            </div>
+            <div class="du-p-icon-wrap" aria-hidden="true">
+              <svg class="du-p-icon" viewBox="0 0 120 120" fill="none" focusable="false"><circle class="t3 ln" cx="86" cy="26" r="9"/><path class="ln" d="M86 8V3M106 26H111M99 13L103 9"/><path class="ln" d="M70 40L56 54" stroke-dasharray="3 3"/><polygon class="t2 ln" points="14,62 60,40 106,62 106,68 14,68"/><rect class="t1 ln" x="22" y="68" width="76" height="26"/><rect class="t3 ln" x="52" y="74" width="16" height="20"/><path class="ln" d="M10 94H112"/></svg>
+            </div>
+          </div>
+
+          <div class="du-p-bottom">
+            <div class="du-p-divider" aria-hidden="true"></div>
+            <span class="du-p-meta">Roof</span>
+            <div class="du-p-title-wrap">
+              <h3 class="du-p-title">COOL ROOFS</h3>
+            </div>
+            <p class="du-p-desc">Reflect solar heat.</p>
+            <span class="du-p-desc-accent" aria-hidden="true"></span>
+            <span class="du-tap-hint" aria-hidden="true">Tap to highlight</span>
+          </div>
+        </li>
+
+        <!-- 06 — Green -->
+        <li class="du-principle du-p-06 du-surface--powder" tabindex="0" role="button" aria-pressed="false">
+          <div class="du-p-bg-expand" aria-hidden="true"></div>
+          <div class="du-p-geo" data-clip-dir="left" aria-hidden="true"></div>
+
+          <div class="du-p-top">
+            <div class="du-p-num-wrap">
+              <span class="du-p-num">06</span>
+            </div>
+            <div class="du-p-icon-wrap" aria-hidden="true">
+              <svg class="du-p-icon" viewBox="0 0 120 120" fill="none" focusable="false"><circle class="t2 ln" cx="60" cy="40" r="22"/><circle class="t1 ln" cx="40" cy="52" r="14"/><circle class="t1 ln" cx="80" cy="52" r="14"/><path class="t3 ln" d="M56 62H64V94H56Z"/><path class="ln" d="M60 78L48 68M60 72L72 62"/><path class="ln" d="M10 94H112"/></svg>
+            </div>
+          </div>
+
+          <div class="du-p-bottom">
+            <div class="du-p-divider" aria-hidden="true"></div>
+            <span class="du-p-meta">Green</span>
+            <div class="du-p-title-wrap">
+              <h3 class="du-p-title">VEGETATION</h3>
+            </div>
+            <p class="du-p-desc">Shade and cool the air.</p>
+            <span class="du-p-desc-accent" aria-hidden="true"></span>
+            <span class="du-tap-hint" aria-hidden="true">Tap to highlight</span>
+          </div>
+        </li>
+
+      </ol>
+
+
+    </div>
+  </section>
+
+
+  <!-- ======================================================================
+       SECTION 05 — VALUE PROPOSITION: INTERACTIVE SUSTAINABLE IMPACT
+       ====================================================================== -->
+  <section class="du-impact" id="duImpact" aria-labelledby="duImpactHeading">
+    <div class="du-impact-inner">
+
+      <header class="du-impact-intro" id="duImpactIntro">
+        <p class="du-impact-overline">Better Design</p>
+        <h2 class="du-impact-heading" id="duImpactHeading">
+          <span class="du-impact-h-line">Lower</span>
+          <em class="du-impact-h-line">Environmental</em>
+          <em class="du-impact-h-line">Impact.</em>
+        </h2>
+        <p class="du-impact-sub" id="duImpactSub">
+          Thoughtful architectural decisions can create healthier spaces while reducing environmental impact.
+        </p>
+      </header>
+
+      <div class="du-impact-stage" id="duImpactStage">
+
+        <!-- Donut: four equal segments around a doorway -->
+        <svg class="du-donut" id="duDonut" viewBox="-180 -180 360 360" role="img" aria-label="Four environmental priorities, shown as four equal segments around a doorway">
+          <circle class="du-donut-ring" r="224"/>
+          <path class="du-donut-seg du-donut-seg--peach" d="M-169.93 -4.75A170 170 0 0 1 -4.75 -169.93L-2.96 -105.96A106 106 0 0 0 -105.96 -2.96Z"/>
+          <path class="du-donut-seg du-donut-seg--blue" d="M4.75 -169.93A170 170 0 0 1 169.93 -4.75L105.96 -2.96A106 106 0 0 0 2.96 -105.96Z"/>
+          <path class="du-donut-seg du-donut-seg--terra" d="M-4.75 169.93A170 170 0 0 1 -169.93 4.75L-105.96 2.96A106 106 0 0 0 -2.96 105.96Z"/>
+          <path class="du-donut-seg du-donut-seg--maroon" d="M169.93 4.75A170 170 0 0 1 4.75 169.93L2.96 105.96A106 106 0 0 0 105.96 2.96Z"/>
+          <circle class="du-donut-core" r="94"/>
+          <image class="du-donut-logo" href="assets/logo/du-mark.png" x="-44" y="-44" width="88" height="88" preserveAspectRatio="xMidYMid meet"/>
+          <g class="du-donut-door" transform="scale(1.45)" stroke="#2E3335" stroke-width="2.4" fill="none" stroke-linejoin="miter" stroke-linecap="square">
+            <path d="M-26 34V-4A26 26 0 0 1 26 -4V34Z"/>
+            <path d="M-17 34V-3A17 17 0 0 1 17 -3V34"/>
+            <path d="M0 -20V34M-17 10H17"/>
+            <path d="M-34 34H34"/>
+          </g>
+        </svg>
+
+        <!-- Connectors: drawn from the donut outward (coordinates match the stage's 1000 x 690 box) -->
+        <svg class="du-connectors" id="duConnectors" viewBox="0 0 1000 690" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path class="du-conn du-conn--peach" pathLength="1" d="M379.8 224.8L336 139.5H298"/>
+          <path class="du-conn du-conn--blue" pathLength="1" d="M620.2 224.8L664 139.5H702"/>
+          <path class="du-conn du-conn--terra" pathLength="1" d="M379.8 465.2L336 498.3H298"/>
+          <path class="du-conn du-conn--maroon" pathLength="1" d="M620.2 465.2L664 498.3H702"/>
+        </svg>
+
+        <ul class="du-impact-list">
+        <li class="du-impact-item du-impact-item--1">
+          <svg class="du-impact-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false"><path d="M4 13H38L32 19H10V36H34"/><line x1="16" y1="19" x2="16" y2="36"/><path d="M21 25C24 23 27 27 30 25C33 23 36 27 39 25"/><path d="M21 31C24 29 27 33 30 31C33 29 36 33 39 31"/><circle cx="35" cy="7" r="2.5"/></svg>
+          <div class="du-impact-text">
+            <h3 class="du-impact-item-title">Reduce Fossil Fuel Dependency</h3>
+            <p class="du-impact-item-desc">Support building strategies that reduce reliance on fossil-fuel energy.</p>
+          </div>
+        </li>
+        <li class="du-impact-item du-impact-item--2">
+          <svg class="du-impact-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false"><circle cx="31" cy="11" r="4.5"/><line x1="31" y1="3" x2="31" y2="5"/><line x1="39" y1="11" x2="41" y2="11"/><line x1="25" y1="5" x2="26.5" y2="6.5"/><polygon points="6,34 14,20 38,20 30,34"/><line x1="10" y1="27" x2="34" y2="27"/><line x1="22" y1="20" x2="18" y2="34"/><line x1="30" y1="20" x2="26" y2="34"/><line x1="5" y1="39" x2="39" y2="39"/></svg>
+          <div class="du-impact-text">
+            <h3 class="du-impact-item-title">Increase Renewable Energy Use</h3>
+            <p class="du-impact-item-desc">Encourage the adoption of renewable energy solutions where appropriate.</p>
+          </div>
+        </li>
+        <li class="du-impact-item du-impact-item--3">
+          <svg class="du-impact-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false"><rect x="6" y="29" width="32" height="9"/><rect x="10" y="20" width="24" height="9"/><rect x="15" y="11" width="14" height="9"/><line x1="22" y1="29" x2="22" y2="38"/><line x1="17" y1="20" x2="17" y2="29"/><line x1="27" y1="20" x2="27" y2="29"/></svg>
+          <div class="du-impact-text">
+            <h3 class="du-impact-item-title">Lower Carbon Footprint</h3>
+            <p class="du-impact-item-desc">Prioritise responsible design decisions and lower-impact material choices.</p>
+          </div>
+        </li>
+        <li class="du-impact-item du-impact-item--4">
+          <svg class="du-impact-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false"><rect x="6" y="7" width="32" height="31"/><path d="M14 38V21A8 8 0 0 1 30 21V38"/><line x1="22" y1="13" x2="22" y2="38"/><line x1="14" y1="24" x2="30" y2="24"/><line x1="2" y1="38" x2="42" y2="38"/></svg>
+          <div class="du-impact-text">
+            <h3 class="du-impact-item-title">Create Healthier Environments</h3>
+            <p class="du-impact-item-desc">Design spaces that support comfort, well-being and a healthier relationship with the environment.</p>
+          </div>
+        </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  </div>
+
+  <!-- ======================================================================
+       SECTION 06 — KEY METRICS: ARCHITECTURAL PROGRESS TIMELINE
+       ====================================================================== -->
+  <section class="du-metrics" id="duMetrics" aria-labelledby="duMetricsHeading">
+    <div class="du-metrics-inner">
+
+      <header class="du-metrics-header">
+        <h2 class="du-metrics-heading" id="duMetricsHeading">
+          <span class="du-metrics-h-line">Measuring Progress Towards</span> <span class="du-metrics-h-line">a</span> <em>Sustainable Future.</em>
+        </h2>
+        <p class="du-metrics-intro" id="duMetricsIntro">
+          Four qualitative indicators that guide how our studio evaluates architectural direction, materiality, energy choices and lasting spatial value.
+        </p>
+      </header>
+
+      <ol class="du-indicators" id="duIndicators">
+        <li class="du-indicator">
+          <article class="du-indicator-card">
+            <img class="du-indicator-img" src="assets/img/metrics/indicator-1-projects.jpg" alt="A laterite and brick house under construction with a clay-tiled roof and a covered verandah" width="900" height="1125" loading="lazy" decoding="async">
+            <span class="du-indicator-num">01</span>
+            <div class="du-indicator-body">
+              <h3 class="du-indicator-title">More sustainable projects.</h3>
+              <p class="du-sr-only">Expanding climate-responsive architecture across residences, workplaces and natural interiors.</p>
+            </div>
+            <div class="du-indicator-foot">
+              <span class="du-indicator-cat">Practice Direction</span>
+              <svg class="du-indicator-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M3 12h17M14 6l6 6-6 6"/></svg>
+            </div>
+          </article>
+        </li>
+        <li class="du-indicator">
+          <article class="du-indicator-card">
+            <img class="du-indicator-img" src="assets/img/metrics/indicator-2-materials.jpg" alt="Site workers pressing earth blocks with a hand-operated compressed earth block machine" width="900" height="1125" loading="lazy" decoding="async">
+            <span class="du-indicator-num">02</span>
+            <div class="du-indicator-body">
+              <h3 class="du-indicator-title">Use of low-carbon materials.</h3>
+              <p class="du-sr-only">Prioritising local stone, exposed brick, lime finishes and responsibly sourced timber in construction.</p>
+            </div>
+            <div class="du-indicator-foot">
+              <span class="du-indicator-cat">Material Selection</span>
+              <svg class="du-indicator-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M3 12h17M14 6l6 6-6 6"/></svg>
+            </div>
+          </article>
+        </li>
+        <li class="du-indicator">
+          <article class="du-indicator-card">
+            <img class="du-indicator-img" src="assets/img/metrics/indicator-3-daylight.jpg" alt="Daylight pouring through an arched window set in an exposed brick wall, looking out to green fields" width="900" height="1125" loading="lazy" decoding="async">
+            <span class="du-indicator-num">03</span>
+            <div class="du-indicator-body">
+              <h3 class="du-indicator-title">Renewable energy adoption.</h3>
+              <p class="du-sr-only">Pairing passive daylighting and natural ventilation with practical solar and renewable integration.</p>
+            </div>
+            <div class="du-indicator-foot">
+              <span class="du-indicator-cat">Clean Energy</span>
+              <svg class="du-indicator-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M3 12h17M14 6l6 6-6 6"/></svg>
+            </div>
+          </article>
+        </li>
+        <li class="du-indicator">
+          <article class="du-indicator-card">
+            <img class="du-indicator-img" src="assets/img/metrics/indicator-4-quality.jpg" alt="A finished bedroom with a lime-plastered wall, teak slatted headboard and cane-front cabinet" width="900" height="1125" loading="lazy" decoding="async">
+            <span class="du-indicator-num">04</span>
+            <div class="du-indicator-body">
+              <h3 class="du-indicator-title">Higher project value.</h3>
+              <p class="du-sr-only">Creating healthier, resilient architecture that sustains comfort and lasting spatial value over time.</p>
+            </div>
+            <div class="du-indicator-foot">
+              <span class="du-indicator-cat">Enduring Quality</span>
+              <svg class="du-indicator-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M3 12h17M14 6l6 6-6 6"/></svg>
+            </div>
+          </article>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 07 — REVENUE STREAMS: INTERACTIVE EDITORIAL INDEX
+       ====================================================================== -->
+  <section class="du-streams" id="duStreams" aria-labelledby="duStreamsHeading">
+    <div class="du-streams-inner">
+
+      <div class="du-streams-copy">
+        <h2 class="du-streams-heading" id="duStreamsHeading">
+          Creating Value Through
+          <em class="du-streams-h-em">Sustainable Design.</em>
+        </h2>
+        <p class="du-streams-intro" id="duStreamsIntro">
+          Four integrated architectural avenues through which our studio collaborates with clients, partners and artisans.
+        </p>
+      </div>
+
+      <div class="du-streams-feature" id="duStreamsFeature">
+        <img class="du-streams-photo" src="assets/img/streams/feature-arches.jpg" alt="Brick arches opening onto a courtyard inside a house under construction, with a timber-trussed roof above" width="1100" height="1467" loading="lazy" decoding="async">
+      </div>
+
+      <ul class="du-tiles" id="duTiles">
+        <li class="du-tile-item">
+          <a class="du-tile" href="services.html">
+            <svg class="du-tile-icon" aria-hidden="true" focusable="false" viewBox="0 0 68 54" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" stroke-linejoin="miter">
+                        <rect x="6" y="6" width="36" height="34"/>
+                        <path d="M12 32H36"/>
+                        <path d="M14 32V22H26V32"/>
+                        <path d="M12 22L20 15L28 22"/>
+                        <rect x="19" y="26" width="4" height="6"/>
+                        <path d="M32 14H37M32 19H37"/>
+                        <path d="M60 8L36 36L33 44L41 41L63 13Z"/>
+                        <path d="M57 12L61 16"/>
+                        <line x1="4" y1="50" x2="64" y2="50"/>
+                      </svg>
+            <span class="du-tile-text">
+              <span class="du-tile-title">Design Consultation</span>
+              <span class="du-tile-sub">Architecture <span class="du-tile-pipe" aria-hidden="true">|</span> Interiors <span class="du-tile-pipe" aria-hidden="true">|</span> Landscape</span>
+            </span>
+            <svg class="du-tile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M3 12h17M14 6l6 6-6 6"/></svg>
+          </a>
+        </li>
+        <li class="du-tile-item">
+          <a class="du-tile" href="services.html">
+            <svg class="du-tile-icon" aria-hidden="true" focusable="false" viewBox="0 0 68 54" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" stroke-linejoin="miter">
+                        <line x1="4" y1="48" x2="64" y2="48"/>
+                        <path d="M14 48V8"/>
+                        <path d="M20 48V8"/>
+                        <path d="M14 14H20M14 20H20M14 26H20M14 32H20M14 38H20"/>
+                        <path d="M8 8H52"/>
+                        <path d="M14 8L28 2L34 8"/>
+                        <path d="M46 8V22"/>
+                        <rect x="42" y="22" width="8" height="5"/>
+                        <rect x="32" y="34" width="24" height="14"/>
+                        <path d="M32 41H56M44 34V41"/>
+                      </svg>
+            <span class="du-tile-text">
+              <span class="du-tile-title">Sustainable Construction &amp; Project Management</span>
+            </span>
+            <svg class="du-tile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M3 12h17M14 6l6 6-6 6"/></svg>
+          </a>
+        </li>
+        <li class="du-tile-item">
+          <a class="du-tile" href="services.html">
+            <svg class="du-tile-icon" aria-hidden="true" focusable="false" viewBox="0 0 68 54" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" stroke-linejoin="miter">
+                        <circle cx="20" cy="14" r="5"/>
+                        <path d="M10 34C10 24 30 24 30 34"/>
+                        <circle cx="48" cy="14" r="5"/>
+                        <path d="M38 34C38 24 58 24 58 34"/>
+                        <path d="M26 30L34 36L42 30"/>
+                        <rect x="8" y="42" width="14" height="6"/>
+                        <rect x="22" y="42" width="14" height="6"/>
+                        <rect x="36" y="42" width="14" height="6"/>
+                        <line x1="4" y1="50" x2="64" y2="50"/>
+                      </svg>
+            <span class="du-tile-text">
+              <span class="du-tile-title">Collaboration &amp; Training</span>
+              <span class="du-tile-sub">Collaboration with other studios <span class="du-tile-pipe" aria-hidden="true">|</span> On-site training workshops for eco-friendly materials</span>
+            </span>
+            <svg class="du-tile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M3 12h17M14 6l6 6-6 6"/></svg>
+          </a>
+        </li>
+        <li class="du-tile-item">
+          <a class="du-tile" href="services.html">
+            <svg class="du-tile-icon" aria-hidden="true" focusable="false" viewBox="0 0 68 54" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" stroke-linejoin="miter">
+                        <path d="M22 8H44V28H22Z"/>
+                        <path d="M22 28H44L46 36H20Z"/>
+                        <path d="M24 36L21 48M42 36L45 48"/>
+                        <path d="M22 8L18 16M44 8L48 16"/>
+                        <path d="M26 14H40M26 20H40"/>
+                        <line x1="10" y1="48" x2="58" y2="48"/>
+                      </svg>
+            <span class="du-tile-text">
+              <span class="du-tile-title">Product Design</span>
+            </span>
+            <svg class="du-tile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M3 12h17M14 6l6 6-6 6"/></svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+    <!-- ====================================================================
+         SECTION 08 — BUSINESS MODEL & GOALS: THREE PILLARS ASSEMBLY
+         ==================================================================== -->
+    <section class="du-goals" id="duGoals" aria-labelledby="duGoalsHeading">
+    <div class="du-goals-inner">
+
+      <header class="du-goals-header">
+        <h2 class="du-goals-heading" id="duGoalsHeading">
+          <span class="du-goals-h-line">Designing for a</span>
+          <em class="du-goals-h-em">Better Tomorrow.</em>
+        </h2>
+        <p class="du-goals-intro" id="duGoalsIntro">
+          Three pillars that anchor our long-term environmental, economic and human commitments.
+        </p>
+      </header>
+
+      <ul class="du-goal-list" id="duGoalList">
+        <li class="du-goal-item">
+          <article class="du-goal du-goal--env">
+            <img class="du-goal-photo" src="assets/img/goals/pillar-environmental.jpg" alt="A laterite and brick house with a clay-tiled roof against a clear blue sky" width="800" height="600" loading="lazy" decoding="async">
+            <div class="du-goal-content">
+              <svg class="du-goal-icon" aria-hidden="true" focusable="false" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter">
+                        <circle cx="35" cy="12" r="4.5"/>
+                        <path d="M6 36C12 28 20 28 26 36C31 30 37 30 42 36"/>
+                        <path d="M16 32V16"/>
+                        <path d="M16 20C11 20 8 17 8 13C12 13 15 15 16 18"/>
+                        <path d="M16 23C21 23 24 20 24 16C20 16 17 18 16 21"/>
+                        <line x1="4" y1="41" x2="44" y2="41"/>
+                      </svg>
+              <h3 class="du-goal-title">Environmental</h3>
+              <ul class="du-goal-points">
+                <li>Conserve natural resources</li>
+                <li>Reduce energy consumption</li>
+                <li>Protect ecosystems</li>
+              </ul>
+            </div>
+          </article>
+        </li>
+        <li class="du-goal-item">
+          <article class="du-goal du-goal--eco">
+            <img class="du-goal-photo" src="assets/img/goals/pillar-economic.jpg" alt="An arched window in an exposed brick wall looking out to green fields" width="800" height="600" loading="lazy" decoding="async">
+            <div class="du-goal-content">
+              <svg class="du-goal-icon" aria-hidden="true" focusable="false" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter">
+                        <rect x="8" y="8" width="32" height="32"/>
+                        <line x1="8" y1="24" x2="40" y2="24"/>
+                        <line x1="24" y1="8" x2="24" y2="40"/>
+                        <polygon points="24,13 35,24 24,35 13,24"/>
+                      </svg>
+              <h3 class="du-goal-title">Economic</h3>
+              <ul class="du-goal-points">
+                <li>Lower long-term costs</li>
+                <li>Efficient building solutions</li>
+              </ul>
+            </div>
+          </article>
+        </li>
+        <li class="du-goal-item">
+          <article class="du-goal du-goal--soc">
+            <img class="du-goal-photo" src="assets/img/goals/pillar-social.jpg" alt="Brick arches opening onto a sunlit courtyard" width="800" height="600" loading="lazy" decoding="async">
+            <div class="du-goal-content">
+              <svg class="du-goal-icon" aria-hidden="true" focusable="false" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter">
+                        <path d="M6 16L24 7L42 16"/>
+                        <line x1="12" y1="16" x2="12" y2="34"/>
+                        <line x1="36" y1="16" x2="36" y2="34"/>
+                        <path d="M16 23C20 20 24 26 28 23C30 21.5 32 22 33 23"/>
+                        <path d="M8 38C12 35.5 16 40.5 20 38C24 35.5 28 40.5 32 38C36 35.5 39 39 42 38"/>
+                      </svg>
+              <h3 class="du-goal-title">Social</h3>
+              <ul class="du-goal-points">
+                <li>Healthier living spaces</li>
+                <li>Better air and water quality</li>
+              </ul>
+            </div>
+          </article>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+    <div class="du-section-seam" aria-hidden="true"></div>
+
+    <!-- ====================================================================
+         SECTION 09 — WHY CHOOSE US: IMAGE TRANSFORMATION + PROGRESS RAIL
+         ==================================================================== -->
+    <section class="du-why" id="duWhy" aria-labelledby="duWhyHeading">
+      <div class="du-why-stage" id="duWhyStage">
+        <div class="du-why-grid">
+
+          <!-- LEFT: Narrow Vertical Crop Expanding Horizontally + Parallax -->
+          <div class="du-why-media">
+            <div class="du-why-frame-track">
+              <div class="du-why-frame-accent" aria-hidden="true"></div>
+              <div class="du-why-frame-accent-br" aria-hidden="true"></div>
+
+              <div class="du-why-mask" id="duWhyMask">
+                <div class="du-why-img-hover">
+                  <!-- Swap src with your local Design Unbound project photograph when integrating -->
+                  <img
+                    id="duWhyImg"
+                    class="du-why-img"
+                    src="https://images.unsplash.com/photo-1512972972907-6d71529c5e92?auto=format&fit=crop&w=1400&q=85"
+                    alt="Daylit architectural space crafted with natural stone and timber finishes"
+                    decoding="async"
+                  >
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- RIGHT: Editorial Heading + Vertical Progress Rail + 4 Benefits -->
+          <div class="du-why-content">
+            <span class="du-eyebrow" id="duWhyEyebrow">Why choose us</span>
+
+            <h2 class="du-why-heading" id="duWhyHeading">
+              More Than Architecture. <em>A Responsible Way of Building.</em>
+            </h2>
+
+            <div class="du-benefits-wrap" id="duBenefitsWrap">
+              <div class="du-rail-track-v" aria-hidden="true">
+                <div class="du-rail-fill-v" id="duWhyRailFill"></div>
+              </div>
+
+              <ol class="du-benefits-list">
+
+                <li class="du-benefit is-active" data-benefit="0" tabindex="0">
+                  <span class="du-benefit-dot" aria-hidden="true"></span>
+                  <div class="du-benefit-row">
+                    <svg class="du-benefit-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false"><rect x="5" y="10" width="34" height="24"/><path d="M5 18H39M5 26H39"/><path d="M17 10V18M29 10V18M11 18V26M23 18V26M35 18V26M17 26V34M29 26V34"/></svg>
+                    <div class="du-benefit-text">
+                      <h3 class="du-benefit-title">Natural Materials</h3>
+                      <p class="du-benefit-desc">Thoughtfully designed spaces using natural and sustainable materials</p>
+                    </div>
+                  </div>
+                </li>
+
+                <li class="du-benefit" data-benefit="1" tabindex="0">
+                  <span class="du-benefit-dot" aria-hidden="true"></span>
+                  <div class="du-benefit-row">
+                    <svg class="du-benefit-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false"><circle cx="15" cy="14" r="6"/><path d="M15 3V5M4 14H6M24 14H26M7 6L8.5 7.5M23 6L21.5 7.5"/><path d="M6 27H30C34 27 35 21 31 20"/><path d="M6 34H36C41 34 42 27 37 26"/><path d="M6 41H24"/></svg>
+                    <div class="du-benefit-text">
+                      <h3 class="du-benefit-title">Climate Responsive</h3>
+                      <p class="du-benefit-desc">Climate-responsive solutions supporting healthy living environments</p>
+                    </div>
+                  </div>
+                </li>
+
+                <li class="du-benefit" data-benefit="2" tabindex="0">
+                  <span class="du-benefit-dot" aria-hidden="true"></span>
+                  <div class="du-benefit-row">
+                    <svg class="du-benefit-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false"><path d="M5 41H39"/><path d="M9 41V22L22 14L35 22V41"/><path d="M17 41V30H27V41"/><path d="M22 14V8"/><path d="M22 8C22 3 27 2 31 3C31 8 27 9 22 8Z"/></svg>
+                    <div class="du-benefit-text">
+                      <h3 class="du-benefit-title">Sustainable Construction</h3>
+                      <p class="du-benefit-desc">Sustainable construction approach that improves wellbeing</p>
+                    </div>
+                  </div>
+                </li>
+
+                <li class="du-benefit" data-benefit="3" tabindex="0">
+                  <span class="du-benefit-dot" aria-hidden="true"></span>
+                  <div class="du-benefit-row">
+                    <svg class="du-benefit-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false"><path d="M22 41V20"/><path d="M22 28C12 28 8 21 8 12C17 12 22 17 22 26"/><path d="M22 22C30 22 35 16 35 8C27 8 22 13 22 20"/><path d="M12 41H32"/></svg>
+                    <div class="du-benefit-text">
+                      <h3 class="du-benefit-title">Nature Conscious</h3>
+                      <p class="du-benefit-desc">Nature conscious solutions focused on reducing environmental impact</p>
+                    </div>
+                  </div>
+                </li>
+
+              </ol>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing Homepage Section (Post-Services Pin Release) -->
+    <section class="du-closing" id="contact" aria-label="Start a project">
+      <div class="du-closing-inner">
+        <div>
+          <span class="du-closing-kicker">Start A Dialogue · Mumbai</span>
+          <h2 class="du-closing-heading">Architecture shaped by sun, breeze and <em>honest material craft.</em></h2>
+        </div>
+        <a href="mailto:studio@designunbound.in" class="du-closing-cta">
+          <span>Work with us</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       DESIGN UNBOUND — CINEMATIC THREE-LAYER FOOTER
+       ====================================================================== -->
+  <footer class="du-footer" id="duFooter" aria-label="Site footer">
+    <div class="ft-wrap">
+      <div class="ft-top">
+        <div class="ft-brand" data-ft>
+          <a href="#top" data-scroll-target="home" class="ft-logo" aria-label="Design Unbound — Home">
+            <span class="ft-mark"><img src="assets/logo/du-mark-192.png" alt="" width="30" height="30" loading="lazy" decoding="async"></span>
+            <span>Design Unbound</span>
+          </a>
+          <p class="ft-intro">A Mumbai-based architecture design studio focused on sustainable and climate-responsive architecture.</p>
+          <p class="ft-disciplines"><span>Architecture</span> <span>Interiors</span> <span>Master Planning</span> <span>Landscape</span></p>
+          <a href="contact.html" class="ft-btn"><span>Start a Project</span><span class="ft-btn-arrow" aria-hidden="true">→</span></a>
+        </div>
+
+        <nav class="ft-nav" aria-label="Footer navigation">
+          <div class="ft-col" data-ft style="--d:0.08s">
+            <h2 class="ft-head">Explore</h2>
+            <ul class="ft-list">
+            <li><a href="#top" data-scroll-target="home" aria-current="page" class="ft-link">Home</a></li>
+            <li><a href="about.html" class="ft-link">About</a></li>
+            <li><a href="about.html#philosophy" class="ft-link">Our Philosophy</a></li>
+            <li><a href="services.html" class="ft-link">Services</a></li>
+            <li><a href="projects.html" class="ft-link">Projects</a></li>
+            <li><a href="speciality.html" class="ft-link">Speciality</a></li>
+            <li><a href="contact.html" class="ft-link">Contact</a></li>
+            </ul>
+          </div>
+          <div class="ft-col" data-ft style="--d:0.16s">
+            <h2 class="ft-head">Services</h2>
+            <ul class="ft-list">
+            <li><a href="services.html#service-design" class="ft-link">Design</a></li>
+            <li><a href="services.html#service-execution" class="ft-link">On-Site Execution</a></li>
+            <li><a href="services.html#service-collaboration" class="ft-link">Collaboration</a></li>
+            <li><a href="services.html#service-training" class="ft-link">Hands-on Training</a></li>
+            </ul>
+          </div>
+          <div class="ft-col ft-col--wide" data-ft style="--d:0.24s">
+            <h2 class="ft-head">Materials</h2>
+            <ul class="ft-list">
+            <li><a href="speciality.html#lime-plaster" class="ft-link">Lime Plaster</a></li>
+            <li><a href="speciality.html#cseb-wall-construction" class="ft-link">CSEB Walls</a></li>
+            <li><a href="speciality.html#rammed-earth-construction" class="ft-link">Rammed Earth</a></li>
+            <li><a href="speciality.html#debri-wall-construction" class="ft-link">Debri Walls</a></li>
+            </ul>
+          </div>
+        </nav>
+
+        <div class="ft-studio" data-ft style="--d:0.32s">
+          <h2 class="ft-head">Visit the studio</h2>
+          <address class="ft-address">
+            <a class="ft-contact" href="https://www.google.com/maps/search/?api=1&amp;query=Office+No+119+Seawoods+Corner,+Sector+25+Nerul+East,+Navi+Mumbai+400706" target="_blank" rel="noopener noreferrer">
+              <i><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i>
+              <span>Office No 119 Seawoods Corner, Sector 25 Nerul East, Navi Mumbai – 400706</span>
+            </a>
+            <a class="ft-contact" href="tel:+919833713555">
+              <i><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></i>
+              <span>+91 9833 713 555</span>
+            </a>
+            <a class="ft-contact" href="mailto:designunbound.in@gmail.com">
+              <i><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></i>
+              <span>designunbound.in@<wbr>gmail.com</span>
+            </a>
+          </address>
+          <ul class="du-social" id="social-media" aria-label="Design Unbound on social media">
+            <li><a class="du-social-link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Design Unbound on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor"/></svg></a></li>
+            <li><a class="du-social-link" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="Design Unbound on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a></li>
+            <li><a class="du-social-link" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Design Unbound on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a></li>
+            <li><a class="du-social-link" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="Design Unbound on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ft-base">
+        <p>© Design Unbound LLP</p>
+        <p>Navi Mumbai · Sustainable Architecture Studio</p>
+        <button type="button" class="ft-up"><span>Back to top</span><span aria-hidden="true">↑</span></button>
+      </div>
+    </div>
+
+    <div class="ft-sign" aria-hidden="true">
+      <p class="ft-word"><span class="ft-w">Design</span> <span class="ft-w ft-w--open">Unbound</span></p>
+    </div>
+  </footer>
+
+  <!-- GSAP 3.13+ Core, ScrollTrigger & SplitText -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+
+  <script src="js/about-services.js"></script>
+
+  <script src="js/speciality.js"></script>
+  <script src="js/impact.js"></script>
+  <script src="js/metrics.js"></script>
+  <script src="js/streams.js"></script>
+  <script src="js/goals.js"></script>
+  <script src="js/goals-why.js"></script>
+  <script src="js/footer.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/hero-villa-scene.js"></script>
+  <script src="js/hero.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/fit-screen.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

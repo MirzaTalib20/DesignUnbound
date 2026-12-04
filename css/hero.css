@@ -1,0 +1,431 @@
+/* ========================================================================
+   HERO — SCROLL-BUILT 3D VILLA (Three.js) UNDER THE HEADLINE
+   ======================================================================== */
+.du-hero { position: relative; height: 240vh; background: var(--du-white); }
+.du-hero.is-static { height: auto; }
+
+/* Night stays inside the hero: the stage's own bottom edge melts back to the base colour (behind the villa),
+   so nothing dark spills into the next section. Invisible by day, since the backdrop is already white. */
+body.has-hero .du-hero:not(.is-static) .du-hero-stage {
+  background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0) 72%, rgba(255, 255, 255, .55) 90%, #fff 100%);
+}
+
+.du-hero-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--du-white);
+}
+.du-hero.is-static .du-hero-stage { position: relative; min-height: 100svh; }
+
+/* Sky: powder blue easing to white, a coral wash at dawn/dusk, one soft sun, slow clouds */
+.paper-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(to bottom,
+    rgba(143, 170, 203, var(--sky-a, 0.5)) 0%,
+    rgba(143, 170, 203, calc(var(--sky-a, 0.5) * 0.55)) 34%,
+    rgba(143, 170, 203, calc(var(--sky-a, 0.5) * 0.18)) 62%,
+    rgba(255, 255, 255, 0) 86%);
+}
+#sky-wash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(185, 111, 97, var(--wash, 0)) 0%, rgba(185, 111, 97, calc(var(--wash, 0) * 0.35)) 55%, rgba(185, 111, 97, 0) 100%);
+}
+#sun-orb {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 84px;
+  height: 84px;
+  margin: -42px 0 0 -42px;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+  background: radial-gradient(circle, var(--sun-core, rgba(255, 255, 255, 0.95)) 0%, var(--sun-halo, rgba(255, 255, 255, 0.55)) 42%, rgba(255, 255, 255, 0) 70%);
+}
+#sky-clouds { position: absolute; inset: 0; overflow: hidden; pointer-events: none; --cloud-rgb: 255 255 255; }
+.cloud {
+  position: absolute;
+  left: 0;
+  width: var(--w, 40vw);
+  height: calc(var(--w, 40vw) * 0.3);
+  opacity: var(--o, 0.85);
+  will-change: transform;
+  animation: du-cloud-drift var(--d, 260s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  background:
+    radial-gradient(ellipse 30% 44% at 28% 64%, rgb(var(--cloud-rgb) / 0.9), transparent 72%),
+    radial-gradient(ellipse 26% 58% at 47% 46%, rgb(var(--cloud-rgb) / 0.95), transparent 72%),
+    radial-gradient(ellipse 28% 44% at 68% 62%, rgb(var(--cloud-rgb) / 0.9), transparent 72%),
+    radial-gradient(ellipse 46% 24% at 50% 74%, rgb(var(--cloud-rgb) / 0.85), transparent 74%);
+}
+.cloud--b {
+  background:
+    radial-gradient(ellipse 34% 40% at 34% 60%, rgb(var(--cloud-rgb) / 0.9), transparent 72%),
+    radial-gradient(ellipse 22% 56% at 54% 44%, rgb(var(--cloud-rgb) / 0.95), transparent 72%),
+    radial-gradient(ellipse 24% 38% at 74% 64%, rgb(var(--cloud-rgb) / 0.85), transparent 72%),
+    radial-gradient(ellipse 52% 22% at 52% 76%, rgb(var(--cloud-rgb) / 0.8), transparent 74%);
+}
+@keyframes du-cloud-drift {
+  from { transform: translate3d(-60vw, 0, 0); }
+  to { transform: translate3d(110vw, 0, 0); }
+}
+
+#webgl-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#webgl-container canvas { display: block; width: 100%; height: 100%; }
+.du-hero.is-static #webgl-container { display: none; }
+
+/* Soft white floor so the villa settles into the page background and the next section */
+.du-hero-floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 16vh;
+  pointer-events: none;
+  background: linear-gradient(to top, var(--du-white) 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+.du-hero-copy {
+  position: absolute;
+  z-index: 3;
+  left: clamp(22px, 5.5vw, 88px);
+  top: 0;
+  bottom: 0;
+  width: min(40rem, 46vw);
+  padding-top: var(--nb-h);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.du-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 22px;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--du-red);
+}
+.du-hero-eyebrow::before { content: ''; width: 32px; height: 2px; background: currentColor; }
+.du-hero-title {
+  margin: 0;
+  font-family: var(--font-editorial);
+  font-weight: 500;
+  font-size: clamp(33.6px, 4.12vw, 65.5px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--du-burgundy);
+  text-wrap: balance;
+}
+.du-hero-title em { font-style: italic; font-weight: 400; color: var(--du-red); }
+.du-hero-disciplines {
+  margin: 28px 0 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(49, 12, 27, 0.55);
+}
+.du-hero-disciplines .disc-sep { margin: 0 0.7em; color: var(--du-coral); }
+.du-hero-disciplines .disc-word {
+  position: relative;
+  display: inline-block;
+  transition: color 0.5s ease;
+}
+.du-hero-disciplines .disc-word::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 2px;
+  background: var(--du-red);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.du-hero-disciplines .disc-word.is-active { color: var(--du-burgundy); }
+.du-hero-disciplines .disc-word.is-active::after { transform: scaleX(1); }
+.du-hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+.du-hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  padding: 0 26px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.du-hero-btn--primary { background: var(--du-red); color: var(--du-white); border-color: var(--du-red); }
+.du-hero-btn--primary:hover { background: var(--du-burgundy); border-color: var(--du-burgundy); }
+.du-hero-btn--ghost { background: rgba(255, 255, 255, 0.9); color: var(--du-burgundy); border-color: var(--du-burgundy); }
+.du-hero-btn--ghost:hover { background: var(--du-burgundy); color: var(--du-white); }
+.du-hero-btn:focus-visible { outline: 2px solid var(--du-burgundy); outline-offset: 3px; }
+.du-hero-cue {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 52px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(49, 12, 27, 0.55);
+}
+.du-hero-cue-line { position: relative; width: 1px; height: 36px; background: rgba(49, 12, 27, 0.18); overflow: hidden; }
+.du-hero-cue-line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--du-burgundy);
+  transform: translateY(-100%);
+  animation: du-hero-cue 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes du-hero-cue { 0% { transform: translateY(-100%); } 55% { transform: translateY(0); } 100% { transform: translateY(100%); } }
+
+/* Desktop: a soft white veil behind the headline keeps it readable over the lawn rim */
+@media (min-width: 1024px) {
+  .du-hero-stage::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.72) 30%, rgba(255, 255, 255, 0) 54%);
+  }
+}
+
+/* Tablet & mobile: villa lifted to the top of the screen, copy anchored to the bottom */
+@media (max-width: 1023.98px) {
+  .du-hero-copy {
+    left: 0;
+    right: 0;
+    width: auto;
+    top: auto;
+    padding: 56px clamp(20px, 5vw, 48px) 28px;
+    justify-content: flex-end;
+    background: linear-gradient(to top, var(--du-white) 62%, rgba(255, 255, 255, 0));
+  }
+  .du-hero-title { font-size: clamp(25.2px, 6.72vw, 43.7px); }
+  .du-hero-eyebrow { margin-bottom: 14px; }
+  .du-hero-disciplines { margin-top: 16px; font-size: 10px; letter-spacing: 0.12em; }
+  .du-hero-ctas { margin-top: 22px; }
+  .du-hero-btn { flex: 1 1 auto; justify-content: space-between; padding: 0 18px; }
+  .du-hero-cue { display: none; }
+}
+@media (max-width: 767.98px) {
+  .du-hero-title { font-size: clamp(23.5px, 7.06vw, 33.6px); }
+}
+@media (max-height: 560px) and (max-width: 1023.98px) {
+  .du-hero-cue, .du-hero-disciplines { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cloud { animation: none; transform: translate3d(var(--x, 20vw), 0, 0); }
+  .du-hero-cue-line::after { animation: none; transform: none; }
+  .du-hero-disciplines .disc-word.is-active::after { transform: scaleX(0); }
+}
+
+/* ---- loader: spinning mark until the scene is ready, then it hands over to the villa ---- */
+.du-hero-loader {
+  position: absolute; inset: 0; z-index: 6; display: grid; place-items: center;
+  background: var(--du-white); transition: opacity .7s ease, visibility .7s;
+}
+.du-hero-loader img { animation: du-loader-spin 1.6s cubic-bezier(.6, 0, .3, 1) infinite; }
+.du-hero-loader.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+@keyframes du-loader-spin { to { transform: rotate(360deg); } }
+
+/* ---- stage caption: Site / Structure / ... as the villa builds ---- */
+.du-hero-stagecap {
+  position: absolute; z-index: 3; left: clamp(20px, 4vw, 56px); bottom: clamp(20px, 5vh, 48px);
+  display: flex; align-items: center; gap: 14px;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--du-burgundy); transition: opacity .4s ease;
+}
+.du-hero-stagecap-num { color: var(--du-red); }
+.du-hero-stagecap-label { min-width: 9ch; transition: opacity .25s ease, transform .25s ease; }
+.du-hero-stagecap-label.is-swap { opacity: 0; transform: translateY(6px); }
+.du-hero-stagecap-bar { width: 84px; height: 1px; background: rgba(49, 12, 27, .18); position: relative; }
+.du-hero-stagecap-bar i { position: absolute; inset: 0; background: var(--du-red); transform: scaleX(0); transform-origin: left; }
+@media (prefers-reduced-motion: reduce) { .du-hero-loader img { animation: none; } }
+@media (max-width: 767.98px) { .du-hero-stagecap { display: none; } }
+
+/* =========================================================================
+   IMMERSIVE HERO — golden-hour sky, white headline, stage tracker, scroll cue
+   ========================================================================= */
+body.has-hero .du-hero-stage { background: var(--du-white); }   /* plain base colour, no sky */
+body.has-hero .paper-backdrop, body.has-hero #sky-wash, body.has-hero .du-hero-floor,
+body.has-hero #sun-orb, body.has-hero #sky-clouds { display: none; }
+body.has-hero .du-hero-stage::after { content: none; }
+body.has-hero .du-hero-loader { background: var(--du-white); }
+
+/* headline */
+body.has-hero .du-hero-copy { width: min(600px, 46vw); }
+body.has-hero .du-hero-title {
+  font-family: 'Century Gothic', var(--font-editorial); font-weight: 700; color: var(--hero-ink, var(--du-burgundy));
+  font-size: clamp(34px, 4.4vw, 68px); line-height: 1.04; letter-spacing: -.015em;
+}
+body.has-hero .du-hero-title em { font-style: normal; font-weight: 700; color: var(--du-red); }
+body.has-hero .du-hero-disciplines, body.has-hero .du-hero-ctas, body.has-hero .du-hero-cue { display: none; }
+
+/* stage tracker (right side) */
+.du-hero-prog {
+  position: absolute; z-index: 3; right: clamp(20px, 4vw, 64px); top: 50%; transform: translateY(-50%);
+  display: grid; justify-items: end; gap: 6px; color: var(--hero-ink, var(--du-burgundy)); text-align: right;
+}
+.du-hero-prog-dots { list-style: none; margin: 0 8px 14px 0; padding: 0; display: grid; gap: 34px; position: relative; }
+.du-hero-prog-dots::before { content: ''; position: absolute; top: 6px; bottom: 6px; right: 5px; border-right: 2px dotted color-mix(in srgb, var(--hero-ink, #310C1B) 40%, transparent); }
+.du-hero-prog-dots li {
+  position: relative; width: 12px; height: 12px; border-radius: 50%; justify-self: end;
+  border: 1.5px solid var(--hero-ink, rgba(49, 12, 27, .6)); background: transparent; transition: background .4s, transform .4s, border-color .4s;
+}
+.du-hero-prog-dots li.is-done { background: var(--hero-ink, var(--du-burgundy)); }
+.du-hero-prog-dots li.is-active { background: var(--du-red); border-color: var(--du-red); transform: scale(1.35); }
+.du-hero-prog-count { margin: 0; font-size: clamp(22px, 2.2vw, 32px); font-weight: 700; letter-spacing: .01em; }
+.du-hero-prog-count b { font-weight: 700; }
+.du-hero-prog-label { margin: 0; font-size: clamp(15px, 1.3vw, 19px); font-weight: 500; }
+
+/* scroll cue (bottom left) */
+.du-hero-scroll {
+  position: absolute; z-index: 3; left: clamp(20px, 5.5vw, 88px); bottom: clamp(22px, 5vh, 52px);
+  display: inline-flex; align-items: center; gap: 16px; color: var(--hero-ink, var(--du-burgundy)); text-decoration: none; font-size: 16px; font-weight: 500;
+}
+.du-hero-scroll-ring {
+  width: 56px; height: 56px; border-radius: 50%; border: 1.5px solid var(--hero-ink, var(--du-burgundy)); display: grid; place-items: center;
+  transition: background .25s, color .25s;
+}
+.du-hero-scroll-ring svg { width: 24px; height: 24px; animation: du-scroll-nudge 1.8s ease-in-out infinite; }
+.du-hero-scroll:hover .du-hero-scroll-ring { background: var(--hero-ink, var(--du-burgundy)); color: var(--hero-bg, #fff); }
+.du-hero-scroll:focus-visible { outline: 2px solid var(--hero-ink, var(--du-burgundy)); outline-offset: 6px; border-radius: 40px; }
+@keyframes du-scroll-nudge { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .du-hero-scroll-ring svg { animation: none; } }
+
+/* tablet */
+@media (max-width: 1199.98px) and (min-width: 768px) {
+  body.has-hero .du-hero-title { font-size: clamp(32px, 5vw, 50px); }
+}
+
+/* tablet + mobile: heading on top, villa below, tracker as a bottom strip */
+@media (max-width: 1023.98px) {
+  body.has-hero .du-hero-copy {
+    width: auto; top: 0; bottom: auto; left: 0; right: 0; background: none; justify-content: flex-start;
+    padding: calc(var(--nb-h) + 28px) clamp(20px, 6vw, 56px) 0;
+  }
+  body.has-hero .du-hero-title { font-size: clamp(28px, 7.4vw, 44px); max-width: 600px; }
+  .du-hero-prog {
+    right: 0; left: 0; top: auto; bottom: clamp(84px, 13vh, 120px); transform: none; justify-items: center; text-align: center; gap: 2px;
+  }
+  .du-hero-prog-dots { display: none; }
+  .du-hero-prog-count { font-size: 26px; }
+  .du-hero-prog-label { font-size: 18px; }
+  .du-hero-scroll { left: 50%; transform: translateX(-50%); bottom: clamp(20px, 4vh, 36px); }
+  .du-hero-scroll-text { display: none; }
+  .du-hero-scroll-ring { width: 52px; height: 52px; }
+}
+@media (max-width: 767.98px) {
+  body.has-hero .du-hero-title { font-size: clamp(27px, 7.6vw, 34px); }
+}
+
+@media (max-width: 859.98px) { body.has-hero .du-hero-copy { padding-top: 104px; } }
+
+/* ---- Explore in 3D ---- */
+.du-hero-3d {
+  position: absolute; z-index: 4; right: clamp(20px, 4vw, 64px); bottom: clamp(22px, 5vh, 52px);
+  display: inline-flex; align-items: center; gap: 12px; height: 56px; padding: 0 26px;
+  background: transparent; color: var(--hero-ink, var(--du-burgundy)); border: 1px solid var(--hero-ink, var(--du-burgundy));
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  font: 500 16px/1 'Century Gothic', var(--font-sans); cursor: pointer; transition: background .25s, color .25s;
+}
+.du-hero-3d svg { width: 24px; height: 24px; }
+.du-hero-3d:hover, .du-hero-3d[aria-pressed="true"] { background: var(--hero-ink, var(--du-burgundy)); color: var(--hero-bg, #fff); }
+.du-hero-3d:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.du-hero-3d[hidden] { display: none; }
+.du-hero-3d-hint {
+  position: absolute; z-index: 4; left: 50%; bottom: clamp(94px, 14vh, 130px); transform: translateX(-50%);
+  margin: 0; padding: 10px 18px; font-size: 14px; color: var(--hero-ink, var(--du-burgundy)); background: rgba(49, 12, 27, .06); white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: opacity .4s ease;
+}
+.du-hero.is-orbit .du-hero-3d-hint { opacity: 1; }
+.du-hero.is-orbit :is(.du-hero-copy, .du-hero-prog, .du-hero-scroll) { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .4s, visibility .4s; }
+.du-hero.is-orbit .du-hero-stage::after { opacity: 0; }
+.du-hero-stage::after { transition: opacity .4s ease; }
+#webgl-container.orbit-active { pointer-events: auto; cursor: grab; touch-action: none; z-index: 3; }
+#webgl-container.orbit-active:active { cursor: grabbing; }
+html.is-orbit { overflow: hidden; }
+@media (max-width: 1023.98px) {
+  .du-hero-3d { height: 48px; padding: 0 16px; font-size: 14px; right: 16px; bottom: clamp(20px, 4vh, 36px); }
+  .du-hero-3d svg { width: 20px; height: 20px; }
+  .du-hero-3d-hint { font-size: 12px; white-space: normal; text-align: center; width: max-content; max-width: 86vw; }
+}
+@media (max-width: 420px) { .du-hero-3d span { display: none; } .du-hero-3d { width: 48px; padding: 0; justify-content: center; } }
+
+/* ---- Villa tooltips ---- */
+.du-tips { position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: 0; transition: opacity .5s ease; }
+.du-tips.is-on { opacity: 1; }
+.du-tip {
+  position: absolute; left: 0; top: 0; width: 0; height: 0; padding: 0; border: 0; background: none; pointer-events: none;
+  transition: opacity .3s ease; will-change: transform;
+}
+.du-tip.is-hidden { opacity: 0; visibility: hidden; }
+.du-tips.is-on .du-tip:not(.is-hidden) { pointer-events: auto; }
+.du-tip-dot {
+  position: absolute; left: -15px; top: -15px; width: 30px; height: 30px; border-radius: 50%; cursor: pointer;
+  background: rgba(255, 255, 255, .92); box-shadow: 0 0 0 1px rgba(49, 12, 27, .15), 0 4px 14px rgba(20, 28, 48, .3);
+}
+.du-tip-dot::before, .du-tip-dot::after { content: ''; position: absolute; left: 50%; top: 50%; background: #c33e30; transform: translate(-50%, -50%); }
+.du-tip-dot::before { width: 12px; height: 2px; }
+.du-tip-dot::after { width: 2px; height: 12px; transition: transform .25s; }
+.du-tip-dot { animation: du-tip-pulse 2.4s ease-out infinite; }
+@keyframes du-tip-pulse { 0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, .6), 0 4px 14px rgba(20, 28, 48, .3); } 70%, 100% { box-shadow: 0 0 0 14px rgba(255, 255, 255, 0), 0 4px 14px rgba(20, 28, 48, .3); } }
+.du-tip-card {
+  position: absolute; left: 0; bottom: 26px; transform: translate(-50%, 6px); width: 230px; padding: 12px 14px;
+  background: #fff; color: #310c1b; text-align: left; font: 400 13px/1.45 'Century Gothic', var(--font-sans);
+  box-shadow: 0 10px 30px rgba(20, 28, 48, .28); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s, transform .2s, visibility .2s;
+}
+.du-tip-card b { display: block; margin-bottom: 4px; font-size: 14px; font-weight: 700; color: #c33e30; }
+.du-tip.flip-y .du-tip-card { bottom: auto; top: 26px; transform: translate(-50%, -6px); }
+.du-tip.flip-x .du-tip-card { left: auto; right: -15px; transform: translate(0, 6px); }
+.du-tip.flip-x.flip-y .du-tip-card { transform: translate(0, -6px); }
+.du-tip:hover .du-tip-card, .du-tip:focus-visible .du-tip-card, .du-tip.is-open .du-tip-card { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.du-tip.flip-x:hover .du-tip-card, .du-tip.flip-x:focus-visible .du-tip-card, .du-tip.flip-x.is-open .du-tip-card { transform: translate(0, 0); }
+.du-tip:hover, .du-tip:focus-visible, .du-tip.is-open { z-index: 2; }
+.du-tip:focus-visible .du-tip-dot { outline: 2px solid #fff; outline-offset: 3px; }
+.du-tip:hover .du-tip-dot::after, .du-tip.is-open .du-tip-dot::after { transform: translate(-50%, -50%) scaleY(0); }
+@media (prefers-reduced-motion: reduce) { .du-tip-dot { animation: none; } .du-tips, .du-tip, .du-tip-card { transition: none; } }
+@media (max-width: 767.98px) { .du-tip-card { width: 190px; font-size: 12px; } .du-tip-dot { left: -17px; top: -17px; width: 34px; height: 34px; } }
+.du-hero.is-orbit .du-tips { z-index: 5; }
+
+/* tooltips on touch + small screens: card slides to stay on screen, bigger tap target */
+.du-tip-card { transform: translate(calc(-50% + var(--tx, 0px)), 6px); }
+.du-tip.flip-y .du-tip-card { transform: translate(calc(-50% + var(--tx, 0px)), -6px); }
+.du-tip:hover .du-tip-card, .du-tip:focus-visible .du-tip-card, .du-tip.is-open .du-tip-card { transform: translate(calc(-50% + var(--tx, 0px)), 0); }
+.du-tip.is-open .du-tip-card { pointer-events: auto; }
+.du-tip-card::after {            /* small pointer from the card to its marker, kept over the marker */
+  content: ''; position: absolute; bottom: -5px; left: calc(50% - var(--tx, 0px)); width: 10px; height: 10px; background: #fff; transform: translateX(-50%) rotate(45deg);
+}
+.du-tip.flip-y .du-tip-card::after { bottom: auto; top: -5px; }
+@media (pointer: coarse) {
+  .du-tip-dot { left: -22px; top: -22px; width: 44px; height: 44px; background-clip: content-box; padding: 7px; box-sizing: border-box; }
+  .du-tip-dot::before, .du-tip-dot::after { z-index: 1; }
+  .du-tip-dot { background: radial-gradient(circle, rgba(255,255,255,.95) 0 15px, transparent 16px); box-shadow: none; animation: none; }
+  .du-tip:hover .du-tip-card { opacity: 0; visibility: hidden; }          /* no sticky hover on touch: tap opens it */
+  .du-tip.is-open .du-tip-card { opacity: 1; visibility: visible; }
+}

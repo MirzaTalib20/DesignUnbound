@@ -1,0 +1,225 @@
+/* ========================================================================
+   SECTION 06 — MEASURING PROGRESS TOWARDS A SUSTAINABLE FUTURE
+   Desktop: heading + intro on one row, four arched cards below (photo in an arched window, one brand
+   colour per card). Tablet: 2 x 2. Phones: four compact rows with an arched thumbnail.
+   Palette: terracotta #B84D4C · maroon #401020 · text #2E3335 · peach #F8E5DA · blue #E4ECF5
+   ======================================================================== */
+.du-metrics {
+  --mt-text: #2E3335;
+  --mt-terra: #B84D4C;
+  --mt-maroon: #401020;
+
+  position: relative;
+  width: 100%;
+  background: var(--du-white);
+  padding-block: clamp(64px, 9vh, 120px);
+  color: var(--mt-text);
+}
+/* the section is fitted to one window, so keep its content clear of the floating navbar */
+section#duMetrics.fit-screen { padding-top: calc(var(--nav-h, 80px) + 8px); padding-bottom: 24px; }
+
+.du-metrics-inner { width: 100%; max-width: 1380px; margin: 0 auto; }
+
+/* visually hidden, still read by screen readers (keeps the original indicator descriptions in the page) */
+.du-sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- header ---------- */
+.du-metrics-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 72px);
+  align-items: center;
+  margin-bottom: clamp(28px, 4.5vh, 48px);
+}
+section#duMetrics .du-metrics-heading {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(30px, 2.9vw, 42px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: var(--mt-maroon);
+}
+section#duMetrics .du-metrics-heading em { display: block; font-style: italic; font-weight: 700; color: var(--mt-terra); }
+.du-metrics-intro {
+  margin: 0;
+  max-width: 52ch;
+  padding-left: clamp(18px, 2vw, 28px);
+  border-left: 2px solid var(--mt-terra);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(14px, 1.15vw, 17px);
+  line-height: 1.7;
+}
+
+/* ---------- arched cards ---------- */
+.du-indicators {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--grid-gap, 20px);
+}
+
+.du-indicator-card {
+  --card-bg: #F8E5DA;
+  --ink: var(--mt-text);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  height: clamp(390px, 56vh, 470px);
+  padding: 8px 8px 10px;
+  border-radius: 150px 150px 24px 24px;
+  background: var(--card-bg);
+  color: var(--ink);
+  text-align: center;
+  box-shadow: 0 20px 34px -28px rgba(64, 16, 32, 0.45);
+  transition: translate 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.du-indicator:nth-child(2) .du-indicator-card { --card-bg: #E4ECF5; }
+.du-indicator:nth-child(3) .du-indicator-card { --card-bg: linear-gradient(160deg, #CC5A42 0%, #B84D4C 100%); --ink: #fff; }
+.du-indicator:nth-child(4) .du-indicator-card { --card-bg: #401020; --ink: #fff; }
+
+/* photo in an arched window; takes whatever height the text leaves */
+.du-indicator-img {
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 0;
+  object-fit: cover;
+  border-radius: 142px 142px 16px 16px;
+}
+
+.du-indicator-num {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 10px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--mt-terra);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1;
+  box-shadow: 0 6px 14px -6px rgba(64, 16, 32, 0.4);
+}
+
+.du-indicator-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3em;
+  margin-bottom: 12px;
+  padding: 0 10px;
+  font-size: 19px;
+}
+section#duMetrics .du-indicator-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(16px, 1.35vw, 19px);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+/* category pill with an arrow chip, as on the service cards */
+.du-indicator-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  align-self: stretch;
+  padding: 5px 5px 5px 16px;
+  border-radius: 999px;
+  background: #fff;
+}
+.du-indicator-cat {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(11.5px, 0.95vw, 13px);
+  line-height: 1.25;
+  text-align: left;
+  color: var(--mt-maroon);
+}
+.du-indicator-arrow {
+  flex: none;
+  box-sizing: border-box;
+  width: 34px;
+  height: 34px;
+  padding: 8px;
+  border-radius: 50%;
+  background: var(--mt-terra);
+  color: #fff;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .du-indicator-card:hover { translate: 0 -8px; }
+  .du-indicator-card:hover .du-indicator-arrow { transform: rotate(-45deg); }
+}
+
+/* ---------- tablet: stack the header, 2 x 2 cards ---------- */
+@media (max-width: 991.98px) {
+  .du-metrics-header { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .du-indicators { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .du-indicator-card { height: 420px; border-radius: 190px 190px 24px 24px; }
+  .du-indicator-img { border-radius: 182px 182px 16px 16px; }
+}
+
+/* ---------- phones: four compact rows ---------- */
+@media (max-width: 767.98px) {
+  .du-metrics { padding-block: 56px 64px; }
+  .du-metrics-header { margin-bottom: 28px; }
+  section#duMetrics .du-metrics-heading { font-size: clamp(30px, 8.4vw, 38px); }
+  .du-metrics-intro { max-width: none; font-size: 15px; }
+
+  .du-indicators { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .du-indicator-card {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    column-gap: 14px;
+    align-content: center;
+    justify-items: start;
+    height: auto;
+    padding: 10px 12px 10px 10px;
+    border-radius: 58px 20px 20px 20px;
+    text-align: left;
+  }
+  .du-indicator-img {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    align-self: stretch;
+    width: 96px;
+    height: 100%;
+    min-height: 128px;
+    border-radius: 48px 48px 12px 12px;
+  }
+  .du-indicator-num { grid-column: 2; grid-row: 1; width: 30px; height: 30px; margin: 0 0 8px; font-size: 12px; box-shadow: none; }
+  .du-indicator-body { grid-column: 2; grid-row: 2; justify-content: flex-start; min-height: 0; margin: 0 0 10px; padding: 0; }
+  section#duMetrics .du-indicator-title { font-size: 15.5px; }
+  .du-indicator-foot { grid-column: 2; grid-row: 3; justify-self: stretch; padding: 4px 4px 4px 12px; }
+  .du-indicator-cat { font-size: 11.5px; }
+  .du-indicator-arrow { width: 28px; height: 28px; padding: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .du-indicator-card, .du-indicator-arrow { transition: none; }
+}

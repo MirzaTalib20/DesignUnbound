@@ -1,0 +1,167 @@
+/* ========================================================================
+   SECTION 08 — DESIGNING FOR A BETTER TOMORROW
+   Centred heading over a triptych: three photographs joined into one frame, each standing on a solid
+   colour block that holds the pillar's icon, title and commitments. The panel under the pointer widens.
+   Phones: the three panels stack.
+   Palette: bg #FBF3F3 · text #2E3335 · terracotta #B84D4C · maroon #401020 · blue #E4ECF5
+   ======================================================================== */
+.du-goals {
+  --gl-bg: #FBF3F3;
+  --gl-text: #2E3335;
+  --gl-terra: #B84D4C;
+  --gl-maroon: #401020;
+
+  position: relative;
+  width: 100%;
+  background: var(--gl-bg);
+  padding-block: clamp(64px, 9vh, 120px);
+  color: var(--gl-text);
+}
+/* the section is fitted to one window, so keep its content clear of the floating navbar */
+section#duGoals.fit-screen { padding-top: calc(var(--nav-h, 80px) + 8px); padding-bottom: 24px; }
+
+.du-goals-inner { width: 100%; max-width: 1380px; margin: 0 auto; }
+
+/* ---------- centred header ---------- */
+.du-goals-header { text-align: center; margin-bottom: clamp(24px, 4vh, 40px); }
+section#duGoals .du-goals-heading {
+  margin: 0 0 12px;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(30px, 3.1vw, 44px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: var(--gl-maroon);
+}
+section#duGoals .du-goals-heading em { font-style: italic; font-weight: 700; color: var(--gl-terra); }
+.du-goals-intro {
+  margin: 0 auto;
+  max-width: 62ch;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(14px, 1.15vw, 17px);
+  line-height: 1.65;
+  text-wrap: balance;
+}
+
+/* ---------- triptych ---------- */
+.du-goal-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  height: clamp(430px, 60vh, 540px);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 30px 50px -36px rgba(64, 16, 32, 0.5);
+}
+.du-goal-item {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  transition: flex-grow 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .du-goal-item:hover { flex-grow: 1.45; }
+}
+
+.du-goal {
+  --block: #E4ECF5;
+  --ink: var(--gl-text);
+  --mark: #3E6F96;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--block);
+  color: var(--ink);
+}
+.du-goal--eco { --block: #B84D4C; --ink: #fff; --mark: #fff; }
+.du-goal--soc { --block: #401020; --ink: #fff; --mark: #F68A68; }
+
+.du-goal-photo {
+  display: block;
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+
+/* the colour block: same height in all three panels so their top edges line up */
+.du-goal-content {
+  position: relative;          /* stays above the photograph while it settles from its entrance zoom */
+  flex: none;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  align-items: center;
+  column-gap: 14px;
+  min-height: 224px;
+  padding: 0 clamp(18px, 2vw, 30px) 18px;
+  background: var(--block);
+}
+/* icon tile straddles the join between photograph and block */
+.du-goal-icon {
+  box-sizing: border-box;
+  width: 60px;
+  height: 60px;
+  margin-top: -30px;
+  padding: 11px;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--gl-terra);
+  box-shadow: 0 10px 20px -10px rgba(64, 16, 32, 0.45);
+}
+.du-goal--env .du-goal-icon { color: #3E6F96; }
+.du-goal--soc .du-goal-icon { color: var(--gl-maroon); }
+.du-goal-title {
+  margin: 10px 0 0;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(19px, 1.9vw, 27px);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: inherit;
+}
+
+.du-goal-points { grid-column: 1 / -1; list-style: none; margin: 14px 0 0; padding: 0; }
+.du-goal-points li {
+  position: relative;
+  padding: 9px 0 9px 22px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(13px, 1.1vw, 16px);
+  line-height: 1.35;
+}
+.du-goal-points li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: calc(9px + 0.42em);
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--mark);
+}
+
+/* ---------- phones: panels stack ---------- */
+@media (max-width: 767.98px) {
+  .du-goals { padding-block: 56px 64px; }
+  .du-goals-header { margin-bottom: 26px; }
+  section#duGoals .du-goals-heading { font-size: clamp(30px, 8.4vw, 38px); }
+  .du-goals-intro { font-size: 15px; }
+
+  .du-goal-list { flex-direction: column; gap: 14px; height: auto; border-radius: 0; overflow: visible; box-shadow: none; }
+  .du-goal-item { flex: none; }
+  .du-goal { border-radius: 20px; }
+  .du-goal-photo { flex: none; height: 170px; }
+  .du-goal-content { min-height: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .du-goal-item { transition: none; }
+}

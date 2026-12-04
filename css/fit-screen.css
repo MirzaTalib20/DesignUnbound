@@ -1,0 +1,25 @@
+/* ==========================================================================
+   Fit-to-screen — every ordinary section is exactly one window tall (desktop + mobile).
+   Loaded last on every page. js/fit-screen.js adds `.fit-screen` to the sections and
+   shrinks their content (via `zoom`) in the rare case it is taller than the window.
+   Pinned / scroll-driven stages, the long project grid, and the footer are left as designed.
+   ========================================================================== */
+.fit-screen {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* compact, window-relative vertical padding so content gets the room */
+  padding-top: clamp(20px, 4vh, 56px);
+  padding-bottom: clamp(20px, 4vh, 56px);
+}
+/* heroes carry the fixed navbar height in their top padding */
+.fit-screen.fit-hero {
+  padding-top: calc(var(--nav-h, 72px) + clamp(12px, 3vh, 40px));
+}
+/* sections that are narrower than the window keep their own horizontal padding; make sure
+   direct children still span the width inside the flex column */
+.fit-screen > * { flex-shrink: 0; }
+.fit-screen > .du-container, .fit-screen > [class*="-inner"] { width: 100%; }
